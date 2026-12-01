@@ -141,3 +141,32 @@ test("the Courts case study opens with the story and links to the GPU page", asy
   await page.getByRole("link", { name: "Designing Courts-The-Storm" }).click();
   await expect(page).toHaveURL(/\/technical-art\/courts-the-storm$/);
 });
+
+test("the LoRA page loads its renders and links both Courts pages together", async ({
+  page,
+}) => {
+  await page.goto("/technical-art");
+  await page
+    .getByRole("link", { name: "Training a LoRA for Courts-The-Storm" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Training a LoRA for Courts-The-Storm",
+  );
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(10);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Designing Courts-The-Storm" })
+    .click();
+  await expect(page).toHaveURL(/\/technical-art\/courts-the-storm$/);
+  await page
+    .getByRole("link", { name: "Training a LoRA for Courts-The-Storm" })
+    .click();
+  await expect(page).toHaveURL(/\/technical-art\/courts-lora$/);
+});

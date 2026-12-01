@@ -22,6 +22,12 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "An alien character for Spinward, taken from a short story's description to a locked design by building and checking one component at a time.",
   },
   {
+    title: "Training a LoRA for Courts-The-Storm",
+    href: "/technical-art/courts-lora",
+    summary:
+      "A running log: settling his eyes with photo references, why pose edits break his anatomy, and the dataset a LoRA needs. In progress.",
+  },
+  {
     title: "Gaussian splats",
     href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",

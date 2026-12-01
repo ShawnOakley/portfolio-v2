@@ -8,6 +8,7 @@ const ROUTES = [
   "/technical-art",
   "/technical-art/ai-art-pipeline",
   "/technical-art/courts-the-storm",
+  "/technical-art/courts-lora",
   "/technical-art/local-gpu-and-mcp",
   "/technical-art/splats",
   "/technical-art/projection",

@@ -1056,10 +1056,14 @@ export default function CourtsTheStormPage() {
 
       <h2 className={h2}>Next</h2>
       <p className={para}>
-        Expression and speaking sprites for the game are in progress, made as
-        single-view edits of the locked figure. After that come two deliberate
-        experiments on the snout tip: a second, smaller tongue, and variants of
-        the opening. More on the tooling behind all of this is on{" "}
+        The next stage is keeping him on-model across poses and expressions: the
+        eyes, the dataset and the LoRA are on{" "}
+        <Link href="/technical-art/courts-lora">
+          Training a LoRA for Courts-The-Storm
+        </Link>
+        . After that come two deliberate experiments on the snout tip: a second,
+        smaller tongue, and variants of the opening. More on the tooling behind
+        all of this is on{" "}
         <Link href="/technical-art/local-gpu-and-mcp">
           Local GPU and MCP job server
         </Link>{" "}
