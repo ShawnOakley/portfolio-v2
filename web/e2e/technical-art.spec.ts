@@ -117,7 +117,14 @@ test("the Courts case study opens with the story and links to the GPU page", asy
     "three foot-tall flying squirrel",
   );
   const images = page.locator("main img");
-  await expect(images).toHaveCount(27);
+  await expect(images).toHaveCount(39);
+  await page
+    .getByRole("link", { name: "how the tail was finally solved" })
+    .click();
+  await expect(page).toHaveURL(/#tail-update$/);
+  await expect(
+    page.getByRole("heading", { name: "Update, 1 December 2026: the tail" }),
+  ).toBeInViewport();
   for (const img of await images.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect

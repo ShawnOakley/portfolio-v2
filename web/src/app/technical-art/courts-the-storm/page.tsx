@@ -45,7 +45,31 @@ const SHOTS = {
   "garment-v4": [1600, 892],
   "garment-swap": [1600, 658],
   final: [832, 1248],
+  "tail-freed": [1496, 607],
+  "tail-text-2": [1496, 607],
+  "tail-layout": [832, 1248],
+  "tail-layout-ref": [1496, 607],
+  "tail-layout-base": [1496, 607],
+  "tail-warp": [1496, 607],
+  "tail-warp-clean": [1600, 519],
+  "tail-ridge-zoom": [1600, 591],
+  "tail-ridge": [1600, 331],
+  "tail-ridge-warp": [1600, 525],
+  "tail-ridge-clean": [1600, 438],
+  "tail-final": [832, 1248],
 } as const;
+
+/** Excerpt of the tail warp (Python, NumPy): bend the pixels, not the prompt. */
+const WARP_CODE = `def warp(src, amp, y0=900, sigma=230, curl=0.35):
+    a = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
+    H, W, _ = a.shape
+    cx = W / 2
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = np.clip((yy - y0) / (H - y0), 0, 1)   # 0 at the feet, 1 at the bottom
+    w = np.exp(-((xx - cx) / sigma) ** 2)      # strongest on the centre line
+    dx = amp * t ** 2 * w                      # sideways swing, most at the tip
+    dy = -curl * amp * t ** 3 * w              # lift the tip so it curls up
+    # ...then sample the image at (x - dx, y - dy) with bilinear filtering`;
 
 type ShotName = keyof typeof SHOTS;
 
@@ -286,6 +310,11 @@ export default function CourtsTheStormPage() {
         of my short story to a locked character design, step by step, with Qwen
         Image 2.1 running in ComfyUI on my own GPU.
       </p>
+      <p className={para}>
+        <strong>Updated 1 December 2026:</strong>{" "}
+        <a href="#tail-update">how the tail was finally solved</a>, and why his
+        eyes can&apos;t act.
+      </p>
 
       <h2 className={h2}>The brief: the story</h2>
       <p className={para}>
@@ -484,7 +513,7 @@ export default function CourtsTheStormPage() {
         Each of these came from a specific bad render, and each fix went into
         the scripts:
       </p>
-      <ul className="mt-site-3">
+      <ul className="mt-site-3 list-disc pl-site-5">
         <li>
           <strong>Two tongues.</strong> The word &ldquo;forked&rdquo; made the
           model draw two strands. The fix: drop it, and say there is a single
@@ -782,6 +811,171 @@ export default function CourtsTheStormPage() {
         </Figure>
       </div>
 
+      <h2 id="tail-update" className={`${h2} scroll-mt-site-6`}>
+        Update, 1 December 2026: the tail
+      </h2>
+      <p className={para}>
+        After the pick I went back to the story, and two things changed.
+      </p>
+
+      <h3 className={h3}>The eyes can&apos;t act</h3>
+      <p className={para}>
+        My first expression set acted with the eyes: narrowing, widening,
+        glaring. The story rules that out. The narrator feels &ldquo;two massive
+        eyes, each fully the size of my own head&rdquo;, and Courts is
+        &ldquo;physiologically incapable of blinking.&rdquo; His eyes only
+        point. Real animals cover both halves: a tarsier&apos;s eyes are so
+        large they can&apos;t move in their sockets, and a chameleon&apos;s lids
+        are fused to the eyeball, so it can&apos;t blink. Courts gets
+        tarsier-scale eyes in chameleon turrets, and his acting moves to the
+        throat sac, inflation, the tongue and posture. That is a better acting
+        problem anyway: a partner the human beside him literally can&apos;t read
+        by his face.
+      </p>
+
+      <h3 className={h3}>A tail that moves, with the web still on it</h3>
+      <p className={para}>
+        I wanted a more dynamic tail. The difficulty is that the membrane joins
+        the tail, and that pins it. Six attempts fell short, and the failures
+        all had the same shape: the model freed the tail from the web.
+      </p>
+      <Wide caption="Text edit 1: the tail curves, but it is freed from the web at its base.">
+        <Shot
+          name="tail-freed"
+          alt="The base figure and three edits where the tail swings free in a curve below the membrane."
+        />
+      </Wide>
+      <Wide caption="Text edit 2, asking for the web to stay joined along a curving tail: freed again, now at the ankles.">
+        <Shot
+          name="tail-text-2"
+          alt="The figure with larger eyes and three edits where a thick tail curls free below the ankles."
+        />
+      </Wide>
+      <p className={para}>
+        Prose couldn&apos;t hold it, so I drew it. I extended the body-plan
+        function with a curved tail: a Bezier swung out at hip height, the
+        membrane stretched to the tail&apos;s far edge on one side and fanned
+        from the lower arm with pleat lines on the other, and only a rudder tip
+        free. As image 2 of an edit, the web shrank back to the arms. As image
+        1, rendered as the character, every seed still let the curving tail go
+        free. The model&apos;s prior is strong: a curving tail is a free tail.
+      </p>
+      <div className="wide mt-site-4 grid gap-site-4 sm:grid-cols-[1fr_3fr]">
+        <Figure caption="The curved-tail layout, drawn in code.">
+          <Shot
+            name="tail-layout"
+            alt="Flat diagram with a black tail curving out to the right and the membrane following it, with pleat lines."
+          />
+        </Figure>
+        <div className="grid gap-site-4">
+          <Figure caption="The layout as a reference (image 2): the web shrinks back.">
+            <Shot
+              name="tail-layout-ref"
+              alt="The layout and three renders with a thick tail curling free under the membrane."
+            />
+          </Figure>
+          <Figure caption="The layout as the image to edit (image 1): still a free tail.">
+            <Shot
+              name="tail-layout-base"
+              alt="The layout and three renders; the tails curve free of the membrane, one falls back to a straight tail."
+            />
+          </Figure>
+        </div>
+      </div>
+      <p className={para}>
+        Attempts five and six took the model out of the geometry. The
+        straight-tail figure already had the web joined along the tail, so I
+        bent its pixels: a displacement field that grows below the feet and
+        fades away from the centre line, so the tail and the membrane&apos;s
+        lower edge swing together while the body stays put. A light
+        &ldquo;repair only the distortions&rdquo; edit then smoothed the
+        stretched fur.
+      </p>
+      <CodeBlock label="Excerpt from the tail warp (Python, NumPy)">
+        {WARP_CODE}
+      </CodeBlock>
+      <Wide caption="The warp at three strengths. The tail and the web's lower edge move together.">
+        <Shot
+          name="tail-warp"
+          alt="The figure and three warped copies, the tail and membrane tip bending further right in each."
+        />
+      </Wide>
+      <Wide caption="Cleanup edits. A gentle swing survives a light cleanup (clean s9711); on the S-curves the cleanup freed the tail again.">
+        <Shot
+          name="tail-warp-clean"
+          alt="Five renders: the warped figure, two cleanups of a single swing, and two cleanups of an S-curve."
+        />
+      </Wide>
+      <p className={para}>
+        That half-worked: only a gentle swing survived, and even then the
+        cleanup tended to straighten it. What actually fixed it was an
+        observation about anatomy, not a better technique. Every prompt and
+        every drawing had described the tail as a thick, bushy tail starting at
+        the bottom of the pelvis and hanging between the legs, with the membrane
+        beside it. But seen from the underside, a tail inside a membrane is a
+        thin ridge: a seam down the middle of one continuous sheet, starting at
+        the pelvis with no gap. Only the part past the membrane&apos;s edge is a
+        bushy tuft. A colugo seen from below looks exactly like that. A thick
+        separate tail reads to the model as a free tail, so it freed it.
+        Described as a ridge, there was nothing left to pull apart, and it held
+        on all three seeds.
+      </p>
+      <Wide caption="Close-up of the ridge edit, three seeds: a thin furred seam down one continuous membrane, a bushy tuft past its edge.">
+        <Shot
+          name="tail-ridge-zoom"
+          alt="Close-ups below the smock: a thin furred line runs down the centre of the membrane between the legs, ending in a tuft."
+        />
+      </Wide>
+      <Wide caption="The ridge edit on the unwarped figure (seeds 9721-9723) and on the warped one (right four), where it straightened the curve again.">
+        <Shot
+          name="tail-ridge"
+          alt="Eight full figures; the ridge edits show a thin tail line inside the membrane."
+        />
+      </Wide>
+      <p className={para}>
+        Order matters. Running the ridge edit on the warped figure straightened
+        the curve, but warping the ridge version bends the seam and the
+        membrane&apos;s edge together, and the tuft swings out freely: a dynamic
+        tail with the web still attached.
+      </p>
+      <Wide caption="Structure first, then the warp: the ridge versions warped at two strengths.">
+        <Shot
+          name="tail-ridge-warp"
+          alt="The ridge figure and four warped copies with the tail seam and tuft curving to the right."
+        />
+      </Wide>
+      <p className={para}>
+        Then the same light cleanup edit as before, and this time all four
+        cleanups kept the web on the curved tail. The thick tail had
+        straightened back under cleanup; the thin ridge survived it, because the
+        model no longer sees a separate limb to &ldquo;correct&rdquo;.
+      </p>
+      <Wide caption="Cleanup of the warped ridge versions, two strengths and two seeds each. Every one keeps the web on the curve.">
+        <Shot
+          name="tail-ridge-clean"
+          alt="Two warped figures and four cleaned-up copies, each with the membrane following a tail curving to the right."
+        />
+      </Wide>
+      <div className="mt-site-4 max-w-[28rem]">
+        <Figure caption="The result: warp 400, cleanup seed 9741. The tail curves and swings, a thin seam inside the membrane, with a free tuft at the tip.">
+          <Shot
+            name="tail-final"
+            alt="Courts with huge round eyes, arms spread; below the smock the membrane follows a thin tail curving to the right, ending in a bushy tuft."
+          />
+        </Figure>
+      </div>
+      <p className={para}>Two lessons I&apos;m keeping:</p>
+      <ul className="mt-site-3 list-disc pl-site-5">
+        <li>
+          Describe a structure as it looks from the viewer&apos;s side, not as
+          you know it to be.
+        </li>
+        <li>
+          When the model&apos;s prior fights a shape, do the geometry in code
+          and use the model only for cleanup.
+        </li>
+      </ul>
+
       <h2 className={h2}>What carried over</h2>
       <div className="wide mt-site-4 overflow-x-auto">
         <table className="w-full border-collapse font-sans text-step-small">
@@ -828,6 +1022,21 @@ export default function CourtsTheStormPage() {
                 "Expressions and motion",
                 "Single-view edits of one picked image",
                 "Edits on multi-view sheets drift between views",
+              ],
+              [
+                "A part the model keeps separating",
+                "Describe it as the viewer sees it (a seam in the membrane)",
+                "Nothing is left for the model to pull apart",
+              ],
+              [
+                "A shape the model's prior refuses",
+                "Warp the pixels in code, then a light cleanup edit",
+                "The geometry is deterministic; the model only repairs texture",
+              ],
+              [
+                "Emotion on a face that can't move",
+                "Move the acting to other parts",
+                "The model defaults to eyelid and brow acting",
               ],
               [
                 "Things that must not appear",
