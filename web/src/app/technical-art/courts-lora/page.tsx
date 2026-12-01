@@ -26,8 +26,43 @@ const SHOTS = {
   "lora-poses": [1600, 300],
   "lora-repair": [1600, 225],
   "lora-inflate-all": [1122, 607],
-  "tail-final": [832, 1248],
+  "lora-eyes-transition": [1360, 672],
+  "lora-eyes-interior": [1360, 672],
+  "lora-tufts-zoom": [1600, 324],
+  "lora-tufts": [1328, 545],
+  "canon-v1": [832, 1248],
 } as const;
+
+/** The edits that led to canon v1, each with one job. */
+const LINEAGE = [
+  {
+    step: "Smock A",
+    seed: "9512",
+    job: "The locked design from the first page",
+  },
+  { step: "Eyes", seed: "9623", job: "Bigger, lidless, crowned on the skull" },
+  {
+    step: "Ridge tail",
+    seed: "9722",
+    job: "The tail as a seam in the membrane",
+  },
+  {
+    step: "Warp + clean",
+    seed: "9741",
+    job: "Curve the tail in code, then a light repair",
+  },
+  {
+    step: "Photo pupils",
+    seed: "9752",
+    job: "Three-image edit: figure, pupil photo, texture photo",
+  },
+  {
+    step: "Inner halo",
+    seed: "9771",
+    job: "Brown cracked zone around the slit; rim dropped",
+  },
+  { step: "Tufts", seed: "9783", job: "Ragged texture moved into the fur" },
+];
 
 type ShotName = keyof typeof SHOTS;
 
@@ -81,8 +116,8 @@ export default function CourtsLoraPage() {
       <div className="mt-site-4">
         <Callout kind="note">
           A running log, updated as the work happens. Last updated 1 December
-          2026. The canon decision at the end is still open, and no LoRA has
-          been trained yet.
+          2026: the eyes are settled and canon v1 is locked. No LoRA has been
+          trained yet.
         </Callout>
       </div>
 
@@ -112,7 +147,7 @@ export default function CourtsLoraPage() {
         <Link href="/technical-art/courts-the-storm#tail-update">
           tail update
         </Link>{" "}
-        has the full story). The eyes were not.
+        has the full story). The eyes took longer.
       </p>
 
       <h2 className={h2}>The eyes</h2>
@@ -180,6 +215,13 @@ export default function CourtsLoraPage() {
         and cracked&rdquo; pupil didn&apos;t take either; the cracks came out
         faint.
       </p>
+      <p className={para}>
+        One side question was whether the gecko row of pinholes is real. It is,
+        roughly: a tokay gecko&apos;s scalloped slit closes down to a row of
+        pinholes in bright light (Roth and colleagues, Journal of Vision, 2009).
+        That is a state driven by light, not by mood, which suits eyes that
+        can&apos;t emote.
+      </p>
       <div className="mt-site-4">
         <Figure caption="Eight text-described pupils on the picked eyes (top left). Most read as symbols painted on, not living tissue.">
           <Shot
@@ -198,14 +240,19 @@ export default function CourtsLoraPage() {
       <h3 className={h3}>5. Pupils by photograph</h3>
       <p className={para}>
         Text can&apos;t describe living tissue well enough. So I went to real
-        eyes: the grid of Suren Manvelyan&apos;s macro photographs in{" "}
+        eyes: the grid of twelve of Suren Manvelyan&apos;s macro photographs at
+        the top of{" "}
         <a href="https://nautil.us/jeepers-creepers-where-the-heck-did-you-get-those-peepers-234345">
           Rose Eveleth&apos;s Nautilus article on animal pupils
         </a>
-        . I picked three pupils (ragged brown tissue curtains over a blue-black
-        opening; a thin horizontal slit on a fibrous iris; a slit with dark,
-        frilly fringes) and, for the outer eye, a murky, mottled yellow-green
-        texture I called &ldquo;pond scum&rdquo;.
+        , four across and three down. I picked three pupils: ragged brown tissue
+        curtains over a blue-black opening (bottom row, first), a thin
+        horizontal slit on a fibrous iris (middle row, first), and a slit with
+        dark, frilly fringes (top row, last). For the eye surface I picked a
+        murky, mottled yellow-green texture I called &ldquo;pond scum&rdquo;
+        (top row, third). On the first run the green tile went in as the pupil
+        reference by mistake; once that was corrected, it became the surface
+        texture for every variant.
       </p>
       <p className={para}>
         Each went into a three-image edit: image 1 is the figure, image 2 the
@@ -227,6 +274,87 @@ export default function CourtsLoraPage() {
           them.
         </Callout>
       </div>
+      <p className={para}>
+        Photographs worked where words hadn&apos;t: every variant reads as
+        tissue, not a symbol. The frills became a ring of tooth-like flaps
+        around a dark opening. It was striking, but a dark hole with a jagged
+        edge reads as a mouth full of teeth, the same trap as the red pouch
+        under the snout on the first page. The horizontal and fringed slits were
+        the calmest and most goat-like. The combination put the brown frills
+        around the iris as a rim, with a green slit iris inside, and that was my
+        pick.
+      </p>
+
+      <h3 className={h3}>6. Moving the transition inside</h3>
+      <p className={para}>
+        Next I pushed the change from green to brown into a cracked blend. I
+        asked for &ldquo;the transition around the iris&rdquo;, and all three
+        seeds put it at the outer edge, between the green and the brown rim.
+        That was the wrong end: I wanted the brown cracked zone hugging the
+        pupil slit and fading outward into the green. The word
+        &ldquo;around&rdquo; had been read as the outer edge. The fix was to
+        name the anchor: &ldquo;hugging the slit&rdquo;.
+      </p>
+      <Wide caption="The transition on the wrong end: green blends into brown at the outer rim. Before (top left) and three seeds.">
+        <Shot
+          name="lora-eyes-transition"
+          alt="Four close-ups of the green slit eyes with a brown crinkled rim and cracks spreading from the outer edge."
+        />
+      </Wide>
+      <p className={para}>
+        Even then, it only worked when the outer brown rim was dropped. With the
+        rim kept, the model left the brown at the rim and just spread cracks
+        over the green. With it gone, a brown cracked halo formed around the
+        slit and faded into the green. Seed 9771 had the clearest halo.
+      </p>
+      <Wide caption="Top: the rim kept; the brown stays outside. Bottom: the rim dropped; a brown cracked halo hugs the slit. Seed 9771 (bottom left) was the pick.">
+        <Shot
+          name="lora-eyes-interior"
+          alt="Four close-ups. The top two keep a brown outer rim; the bottom two have no rim and a brown cracked halo around each slit pupil."
+        />
+      </Wide>
+
+      <h3 className={h3}>7. Dropping the frills, keeping the texture</h3>
+      <p className={para}>
+        The frills went for a canon reason. In my renders they had become a
+        crinkled brown band between the fur and the iris that I couldn&apos;t
+        name: not hair, not eye surface. The closest thing it resembled was a
+        fleshy eyelid rim, and Courts has no lids. In the reference photo the
+        real structures sit at the pupil&apos;s edge, and the model never put
+        them there.
+      </p>
+      <p className={para}>
+        The ragged texture was worth keeping, so I moved it outside the eyeball:
+        scruffy tufts of fur on the eye turrets and the top of the head. Models
+        reproduce fur reliably, and the edit left the eye surface untouched.
+        Seed 9783 won for a strip of tufts down the middle of the top of the
+        head.
+      </p>
+      <Wide caption="Tufts: the picked eye (left), then three seeds. The iris, halo and slit stay unchanged; the ragged texture is now fur.">
+        <Shot
+          name="lora-tufts-zoom"
+          alt="Four close-ups of the head: the bare eyes, then three versions with scruffy black fur tufts around and above the eyes."
+        />
+      </Wide>
+      <Wide caption="The same tufts on the full figure. Seed 9783 (right) is canon.">
+        <Shot
+          name="lora-tufts"
+          alt="Four full figures of Courts, the last three with scruffy fur tufts on the head."
+        />
+      </Wide>
+
+      <h3 className={h3}>8. Zones, not geometry</h3>
+      <p className={para}>
+        One worry about all this detail was consistency: a LoRA has to reproduce
+        it in every image. The rule I settled on is that canon defines zones,
+        not geometry. A green mottled eye surface, a brown cracked halo around a
+        horizontal slit, and scruffy tufts on the head must always be there. The
+        exact cracks and the exact tufts are organic and may differ from image
+        to image, like strands of fur. That makes the design something a dataset
+        can actually hold. It also leaves a cheap variant slot for other
+        Cinnabarians: the tufts can differ from the body fur, while the green
+        eye stays Courts&apos; own.
+      </p>
 
       <h2 className={h2}>The dataset problem</h2>
       <p className={para}>
@@ -288,21 +416,49 @@ export default function CourtsLoraPage() {
 
       <h2 className={h2}>The canon decision</h2>
       <p className={para}>
-        The figure the LoRA learns from. The tail is decided; the eyes are the
-        last open question, between the photo-referenced pupils above.
+        Canon v1, locked on 1 December 2026: the figure the LoRA learns from.
+        Green mottled eyes with a brown cracked halo around a horizontal slit,
+        lidless and unblinking. A strip of scruffy tufts down the top of the
+        head. One tongue from the snout tip, the sealed throat pouch, four arms
+        with the web fused into them, and the web running to a tail that is a
+        thin ridge inside it, curving out to a free tuft. The soft, front-only
+        smock.
       </p>
       <div className="mt-site-4 max-w-[28rem]">
-        <Figure caption="Current candidate: the ridge tail, warped and cleaned up. The eyes on this render predate the photo-referenced pupils.">
+        <Figure caption="Courts-The-Storm, canon v1.">
           <Shot
-            name="tail-final"
-            alt="Courts with huge round eyes, arms spread; the membrane follows a thin tail curving to the right, ending in a bushy tuft."
+            name="canon-v1"
+            alt="Courts with huge green slit-pupil eyes and scruffy fur tufts on his head, arms spread, the membrane following a thin curving tail to a tuft, in a charcoal and orange smock."
           />
         </Figure>
       </div>
-      <div className="mt-site-4">
-        <Callout kind="note">
-          Open. The final eyes and the locked figure go here once chosen.
-        </Callout>
+      <p className={para}>
+        It took six steps from the first page&apos;s locked design, and each did
+        one job: a single-purpose edit or a step in code. That is the same
+        component approach the design started with, applied to fixes instead of
+        parts.
+      </p>
+      <div className="wide mt-site-4">
+        <Figure caption="The lineage of canon v1. Each step changes one thing and keeps the rest.">
+          <ol className="m-0 grid list-none gap-site-3 p-0 sm:grid-cols-4 lg:grid-cols-7">
+            {LINEAGE.map((item, i) => (
+              <li
+                key={item.step}
+                className="rounded-site border border-rule-strong px-site-3 py-site-3"
+              >
+                <p className="m-0 font-sans text-step-small text-ink-soft">
+                  {i + 1} · seed {item.seed}
+                </p>
+                <p className="m-0 font-serif text-step-1 font-semibold">
+                  {item.step}
+                </p>
+                <p className="mt-site-1 mb-0 font-sans text-step-small">
+                  {item.job}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Figure>
       </div>
     </>
   );

@@ -153,7 +153,14 @@ test("the LoRA page loads its renders and links both Courts pages together", asy
     "Training a LoRA for Courts-The-Storm",
   );
   const images = page.locator("main img");
-  await expect(images).toHaveCount(10);
+  await expect(images).toHaveCount(14);
+  await expect(page.getByText("Courts-The-Storm, canon v1.")).toBeVisible();
+  await expect(
+    page
+      .getByRole("figure")
+      .filter({ hasText: "The lineage of canon v1" })
+      .getByRole("listitem"),
+  ).toHaveCount(7);
   for (const img of await images.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
