@@ -31,6 +31,7 @@ const SHOTS = {
   "lora-tufts-zoom": [1600, 324],
   "lora-tufts": [1328, 545],
   "canon-v1": [832, 1248],
+  "lora-tongue": [1320, 1168],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -116,8 +117,9 @@ export default function CourtsLoraPage() {
       <div className="mt-site-4">
         <Callout kind="note">
           A running log, updated as the work happens. Last updated 1 December
-          2026: the eyes are settled and canon v1 is locked. No LoRA has been
-          trained yet.
+          2026: the eyes are settled, canon v1 is locked, and{" "}
+          <a href="#tongue">the tongue&apos;s colour is picked</a>. No LoRA has
+          been trained yet.
         </Callout>
       </div>
 
@@ -460,6 +462,39 @@ export default function CourtsLoraPage() {
           </ol>
         </Figure>
       </div>
+
+      <h3 id="tongue" className={`${h3} scroll-mt-site-6`}>
+        Update, 1 December 2026: the tongue
+      </h3>
+      <p className={para}>
+        The tongue is the one part of his insides you see, so I took its colour
+        from the story&apos;s description of Cinnabarian muscle under a wound:
+        &ldquo;bright orange muscle tissue flecked with purple and blue fibrous
+        veins.&rdquo; That ties the outside of the design to the medical scenes.
+        I tried two readings: blue-purple mottled with orange flecks, and orange
+        threaded with purple-blue veins.
+      </p>
+      <p className={para}>
+        The first blue-purple recolour fattened the thin tongue into a sausage.
+        The colour words were the cause: &ldquo;glossy, mottled blotches&rdquo;
+        carry volume, and the model made room for them. The fix was to pin the
+        width to something visible in the image: exactly as slender as in image
+        1, much narrower than the metal ring at the snout tip, tapering to a
+        fine point, not thickened. That held on all four seeds, in both
+        readings.
+      </p>
+      <Wide caption="Canon v1 (top left), the first blue-purple pass that thickened the tongue, and four slender versions with the width pinned to the snout ring.">
+        <Shot
+          name="lora-tongue"
+          alt="Six close-ups of the head: the original thin red tongue, a thick blue-purple tongue, and four slender tongues in blue-purple with orange flecks or orange with purple veins."
+        />
+      </Wide>
+      <p className={para}>
+        When an edit changes a part&apos;s colour, check that it didn&apos;t
+        change its size too, and pin the size to a landmark in the image. The
+        pick is blue-purple with orange flecks, slender; both seeds work. It
+        will go onto the final body palette once that is chosen.
+      </p>
     </>
   );
 }
