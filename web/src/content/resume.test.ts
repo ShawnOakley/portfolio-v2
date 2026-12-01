@@ -13,14 +13,14 @@ describe("resume", () => {
   it("ties the practices to the work they explain", () => {
     expect(argument.map((item) => item.explains.label)).toEqual([
       "Legal AI",
-      "Graphics",
+      "Technical Art",
       "This site",
     ]);
     const linked = new Set(
       roles.flatMap((role) => (role.explains ? [role.explains.label] : [])),
     );
     expect(linked).toEqual(
-      new Set(["This site", "Legal AI", "Graphics", "Gaussian splats"]),
+      new Set(["This site", "Legal AI", "Technical Art", "Gaussian splats"]),
     );
   });
 });

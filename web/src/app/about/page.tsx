@@ -9,7 +9,7 @@ import styles from "./about.module.css";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why Shawn Oakley builds legal-AI software, and the résumé that explains it.",
+    "Shawn Oakley builds AI pipelines, for legal text and for art, and the résumé that explains it.",
 };
 
 export default function AboutPage() {
@@ -32,8 +32,9 @@ export default function AboutPage() {
       <h1 className="print:hidden">About</h1>
       <p className="lede print:hidden">
         I practiced law at Morrison &amp; Foerster and Paul Hastings, then spent
-        over a decade as a software engineer. I now build legal AI tools,
-        starting with a citation checker for briefs.
+        over a decade as a software engineer. I now build AI pipelines: a
+        citation checker for legal briefs, and a character art pipeline for a
+        game.
       </p>
       <section className="mt-site-7 print:hidden">
         <div className="flex flex-wrap items-center gap-x-site-4 gap-y-site-2">

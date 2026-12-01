@@ -52,7 +52,7 @@ export function SplatViewer() {
         controls.target.set(0, 0.05, 0);
 
         const geometry = await new SPZLoader().loadAsync(
-          "/graphics/lion.v3.spz",
+          "/technical-art/lion.v3.spz",
         );
         if (stopped) {
           geometry.dispose();

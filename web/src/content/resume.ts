@@ -51,8 +51,8 @@ export const argument: { text: string; explains: Explanation }[] = [
     explains: { label: "Legal AI", href: "/cite-checker" },
   },
   {
-    text: "A Gaussian splat viewer in Three.js. It comes from web AR at Hover, 3D store experiences at Obsess AR, and the 360° viewer I rebuilt at YouVisit.",
-    explains: { label: "Graphics", href: "/graphics" },
+    text: "An AI art pipeline: character LoRAs, ComfyUI on two GPUs, and a job server that records every render. Beside it, a Gaussian splat viewer from web AR at Hover, 3D store experiences at Obsess AR, and the 360° viewer I rebuilt at YouVisit.",
+    explains: { label: "Technical Art", href: "/technical-art" },
   },
   {
     text: "How this site is built and tested. It comes from leading the front-end pod at Domino Data Lab and building the asset system at YouVisit.",
@@ -88,7 +88,7 @@ export const experience: Role[] = [
     lane: "Software",
     outcome:
       "Built web AR and modeling tools for construction and insurance, on LiDAR, Three.js, React, Rails, and Python.",
-    explains: { label: "Gaussian splats", href: "/graphics/splats" },
+    explains: { label: "Gaussian splats", href: "/technical-art/splats" },
   },
   {
     title: "Senior web graphics engineer",
@@ -98,7 +98,7 @@ export const experience: Role[] = [
     lane: "Software",
     outcome:
       "Built 3D store experiences in Three.js and React, and added Next.js server rendering that halved page-load time.",
-    explains: { label: "Graphics", href: "/graphics" },
+    explains: { label: "Technical Art", href: "/technical-art" },
   },
   {
     title: "Senior software engineer II",

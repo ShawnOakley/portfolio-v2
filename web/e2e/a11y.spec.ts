@@ -5,9 +5,10 @@ import { expect, test } from "@playwright/test";
 const ROUTES = [
   "/about",
   "/cite-checker",
-  "/graphics",
-  "/graphics/splats",
-  "/graphics/projection",
+  "/technical-art",
+  "/technical-art/ai-art-pipeline",
+  "/technical-art/splats",
+  "/technical-art/projection",
   "/learn",
   "/learn/citation-anatomy",
   "/learn/citation-failures",

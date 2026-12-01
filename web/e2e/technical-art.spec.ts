@@ -1,0 +1,92 @@
+import { expect, test } from "@playwright/test";
+
+test("technical art lists the pipeline and the splat viewer", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  await page.getByRole("button", { name: "Current Projects" }).click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Technical Art", exact: true })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Technical Art",
+  );
+  await expect(
+    page.getByRole("navigation", { name: "Site" }).getByRole("link", {
+      name: "Technical Art",
+    }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("link", { name: "AI art pipeline" }),
+  ).toHaveAttribute("href", "/technical-art/ai-art-pipeline");
+  await expect(
+    page.getByRole("link", { name: "Gaussian splats" }),
+  ).toHaveAttribute("href", "/technical-art/splats");
+  await expect(
+    page.getByRole("link", { name: "Projection viewer" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "A-Frame robot" })).toHaveCount(
+    0,
+  );
+});
+
+test("old graphics links redirect to technical art", async ({ page }) => {
+  const moves: [string, string][] = [
+    ["/graphics", "/technical-art"],
+    ["/graphics/splats", "/technical-art/splats"],
+    ["/graphics/projection", "/technical-art/projection"],
+  ];
+  for (const [from, to] of moves) {
+    const response = await page.request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(to);
+  }
+  await page.goto("/graphics/splats");
+  await expect(page).toHaveURL(/\/technical-art\/splats$/);
+});
+
+test("the pipeline page shows the stages and returns to the index", async ({
+  page,
+}) => {
+  await page.goto("/technical-art/ai-art-pipeline");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "AI art pipeline",
+  );
+  const stages = page.getByRole("figure").getByRole("listitem");
+  await expect(stages).toHaveCount(5);
+  await expect(stages.first()).toContainText("Train");
+  await expect(stages.last()).toContainText("Publish");
+  await page.getByRole("link", { name: "Back to Technical Art" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Technical Art",
+  );
+});
+
+test("the splat page credits Hover and the lion scan", async ({ page }) => {
+  await page.goto("/technical-art/splats");
+  await expect(
+    page.getByRole("heading", { name: "Gaussian splats" }),
+  ).toBeVisible();
+  await expect(page.getByText("splats at Hover")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Renaud" })).toHaveAttribute(
+    "href",
+    "https://superspl.at/user?id=rohls",
+  );
+  const scan = await page.request.get("/technical-art/lion.v3.spz");
+  expect(scan.ok()).toBeTruthy();
+  await page.getByRole("link", { name: "Back to Technical Art" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Technical Art",
+  );
+});
+
+test("the projection page returns to the technical art index", async ({
+  page,
+}) => {
+  await page.goto("/technical-art/projection");
+  await page.getByRole("link", { name: "Back to Technical Art" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Technical Art",
+  );
+});

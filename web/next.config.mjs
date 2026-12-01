@@ -30,7 +30,16 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: "/", destination: "/about", permanent: false }];
+    return [
+      { source: "/", destination: "/about", permanent: false },
+      // Graphics was renamed Technical Art on 2026-12-01. Old links, including
+      // those in the printed résumé, keep working. :path* also matches /graphics.
+      {
+        source: "/graphics/:path*",
+        destination: "/technical-art/:path*",
+        permanent: true,
+      },
+    ];
   },
   async rewrites() {
     return apiOrigin

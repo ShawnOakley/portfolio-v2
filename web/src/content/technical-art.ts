@@ -1,20 +1,29 @@
-export type GraphicsPiece = {
+export type TechnicalArtPiece = {
   title: string;
   href: string;
   summary: string;
 };
 
-/** Viewers listed on the Graphics page. The projection viewer is unlisted until it has a real room. */
-export const graphicsExhibits: GraphicsPiece[] = [
+/**
+ * Exhibits listed on the Technical Art page (called Graphics until 2026-12-01).
+ * The projection viewer is unlisted until it has a real room.
+ */
+export const technicalArtExhibits: TechnicalArtPiece[] = [
+  {
+    title: "AI art pipeline",
+    href: "/technical-art/ai-art-pipeline",
+    summary:
+      "Character LoRAs, ComfyUI on two GPUs, and a job server that records every render's verdict. The art is for a visual novel I am making.",
+  },
   {
     title: "Gaussian splats",
-    href: "/graphics/splats",
+    href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",
   },
 ];
 
-/** Older repositories. Not shown on the Graphics page since 2026-11-21; kept here so they can be restored. */
-export const graphicsPieces: GraphicsPiece[] = [
+/** Older repositories. Not shown on the Technical Art page since 2026-11-21; kept here so they can be restored. */
+export const graphicsPieces: TechnicalArtPiece[] = [
   {
     title: "A-Frame robot",
     href: "https://github.com/ShawnOakley/a-frame-robot",
