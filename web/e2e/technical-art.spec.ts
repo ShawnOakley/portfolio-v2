@@ -202,3 +202,16 @@ test("old character page links redirect to the renamed pages", async ({
     expect(response.headers()["location"]).toBe(to);
   }
 });
+
+test("the GPU page describes the Photoshop job flow", async ({ page }) => {
+  await page.goto("/technical-art/local-gpu-and-mcp");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Photoshop in the loop" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("figure")
+      .filter({ hasText: "One Photoshop job" })
+      .getByRole("listitem"),
+  ).toHaveCount(5);
+});
