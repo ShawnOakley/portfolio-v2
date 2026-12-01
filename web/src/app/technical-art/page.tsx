@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { technicalArtExhibits } from "@/content/technical-art";
+import {
+  technicalArtExhibits,
+  technicalArtInfrastructure,
+} from "@/content/technical-art";
 import { IndexItem, IndexList } from "@/components/site/IndexList";
 
 export const metadata: Metadata = {
   title: "Technical Art",
   description:
-    "An AI art pipeline for character art, and a Gaussian splat viewer in the browser.",
+    "An AI art pipeline for character art, a character design case study, and a Gaussian splat viewer in the browser.",
 };
 
 export default function TechnicalArtPage() {
@@ -19,6 +22,18 @@ export default function TechnicalArtPage() {
       </p>
       <IndexList>
         {technicalArtExhibits.map((piece) => (
+          <IndexItem
+            key={piece.href}
+            href={piece.href}
+            title={piece.title}
+            summary={piece.summary}
+          />
+        ))}
+      </IndexList>
+
+      <h2 className="mt-site-7 text-step-2">Infrastructure</h2>
+      <IndexList>
+        {technicalArtInfrastructure.map((piece) => (
           <IndexItem
             key={piece.href}
             href={piece.href}

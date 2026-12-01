@@ -90,3 +90,47 @@ test("the projection page returns to the technical art index", async ({
     "Technical Art",
   );
 });
+
+test("the index lists the Courts case study and the infrastructure stub", async ({
+  page,
+}) => {
+  await page.goto("/technical-art");
+  await expect(
+    page.getByRole("link", { name: "Designing Courts-The-Storm" }),
+  ).toHaveAttribute("href", "/technical-art/courts-the-storm");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Infrastructure" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Local GPU and MCP job server" }),
+  ).toHaveAttribute("href", "/technical-art/local-gpu-and-mcp");
+});
+
+test("the Courts case study opens with the story and links to the GPU page", async ({
+  page,
+}) => {
+  await page.goto("/technical-art/courts-the-storm");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Designing Courts-The-Storm",
+  );
+  await expect(page.locator("blockquote").first()).toContainText(
+    "three foot-tall flying squirrel",
+  );
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(27);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page
+    .getByRole("link", { name: "Local GPU and MCP job server" })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Local GPU and MCP job server",
+  );
+  await page.getByRole("link", { name: "Designing Courts-The-Storm" }).click();
+  await expect(page).toHaveURL(/\/technical-art\/courts-the-storm$/);
+});

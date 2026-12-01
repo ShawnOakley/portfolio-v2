@@ -16,9 +16,25 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "Character LoRAs, ComfyUI on two GPUs, and a job server that records every render's verdict. The art is for a project I am making.",
   },
   {
+    title: "Designing Courts-The-Storm",
+    href: "/technical-art/courts-the-storm",
+    summary:
+      "An alien character for Spinward, taken from a short story's description to a locked design by building and checking one component at a time.",
+  },
+  {
     title: "Gaussian splats",
     href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",
+  },
+];
+
+/** The machines and services the art work runs on. Listed under their own heading. */
+export const technicalArtInfrastructure: TechnicalArtPiece[] = [
+  {
+    title: "Local GPU and MCP job server",
+    href: "/technical-art/local-gpu-and-mcp",
+    summary:
+      "ComfyUI on home GPUs, driven over its HTTP API, with an MCP server that submits, tracks and files every job. Write-up coming.",
   },
 ];
 
