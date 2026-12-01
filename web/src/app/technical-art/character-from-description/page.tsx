@@ -7,16 +7,16 @@ import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Figure } from "@/components/ui/Figure";
 
 export const metadata: Metadata = {
-  title: "Designing Courts-The-Storm",
+  title: "Game character from a written description",
   description:
-    "An alien character taken from a short story's description to a locked design with Qwen Image 2.1, one component at a time.",
+    "A proof-of-concept workflow for creating game assets from a physical description, tested on an alien character I wrote. Qwen Image 2.1, one component at a time.",
 };
 
 const h2 = "mt-site-7 text-step-2";
 const h3 = "mt-site-5 text-step-1";
 const para = "mt-site-3";
 
-/** Web copies of the process renders, in public/technical-art/courts/. */
+/** Web copies of the process renders, in public/technical-art/character/. */
 const SHOTS = {
   "one-prompt": [1600, 480],
   "edit-pass-1": [1600, 400],
@@ -76,7 +76,7 @@ type ShotName = keyof typeof SHOTS;
 /** A render that opens full size when clicked. */
 function Shot({ name, alt }: { name: ShotName; alt: string }) {
   const [width, height] = SHOTS[name];
-  const src = `/technical-art/courts/${name}.webp`;
+  const src = `/technical-art/character/${name}.webp`;
   return (
     <a href={src} className="block">
       <Image
@@ -115,7 +115,7 @@ const QUOTES = [
   "More cosmopolitan Sugar Gliders now wear bulb-shaped spit guards over their snouts.",
   "My partner’s eyes are too goddamn big to fit in my field of vision, so instead I stare awkwardly into the ceiling before arbitrarily fixating on the center of his right pupil. It’s rectangular like a goat’s.",
   "That’s the other thing: they inflate like puffer fish.",
-  "Courts briefly inflates the side of his body facing me, which is Sugar Glider for a thumb’s up.",
+  "[He] briefly inflates the side of his body facing me, which is Sugar Glider for a thumb’s up.",
 ];
 
 /** The component route, in the order the pieces were built. */
@@ -299,15 +299,16 @@ function EditGraph() {
   );
 }
 
-export default function CourtsTheStormPage() {
+export default function CharacterFromDescriptionPage() {
   return (
     <>
       <BackLink href="/technical-art" label="Back to Technical Art" />
-      <h1>Designing Courts-The-Storm</h1>
+      <h1>Game character from a written description</h1>
       <p className="lede">
-        Courts-The-Storm is an alien partner character in Spinward, a game I am
-        building in Unreal Engine 5. This is how he went from a few paragraphs
-        of my short story to a locked character design, step by step, with Qwen
+        A proof-of-concept workflow for creating game assets from a physical
+        description. The test case is a character I wrote: an alien partner
+        described in a few paragraphs of my short story. This is how that
+        description became a locked character design, step by step, with Qwen
         Image 2.1 running in ComfyUI on my own GPU.
       </p>
       <p className={para}>
@@ -318,10 +319,10 @@ export default function CourtsTheStormPage() {
 
       <h2 className={h2}>The brief: the story</h2>
       <p className={para}>
-        Courts is a Cinnabarian, nicknamed a &ldquo;Sugar Glider&rdquo;, and the
-        narrator&apos;s partner on a Manifold Animal Control crew. Everything
-        the design had to honour is in the story. These passages are quoted
-        exactly.
+        The character is a Cinnabarian, nicknamed a &ldquo;Sugar Glider&rdquo;,
+        and the narrator&apos;s partner on a Manifold Animal Control crew.
+        Everything the design had to honour is in the story. These passages are
+        quoted exactly, except that his name is replaced with [He].
       </p>
       <div className="mt-site-4 grid gap-site-3">
         {QUOTES.map((quote) => (
@@ -334,7 +335,7 @@ export default function CourtsTheStormPage() {
         ))}
       </div>
       <p className={para}>
-        Elsewhere the story adds that Courts is missing a hand: his right one,
+        Elsewhere the story adds that he is missing a hand: his right one,
         &ldquo;The lower one.&rdquo; From this I made a checklist: about three
         feet tall; four arms, the lower right hand missing; a gliding membrane
         from the arms to the ankles and on to a rudder tail; oily black fur; an
@@ -367,8 +368,8 @@ export default function CourtsTheStormPage() {
           12 GB. The fix is to train the character LoRA on a model that does
           fit, Krea or Anima, and feed its renders into Qwen as reference
           images. The LoRA holds the identity; Qwen does the multi-reference
-          editing. Courts was designed before any LoRA existed for him, so
-          everything on this page uses references alone.
+          editing. This character was designed before any LoRA existed for him,
+          so everything on this page uses references alone.
         </Callout>
       </div>
       <p className={para}>
@@ -393,7 +394,7 @@ export default function CourtsTheStormPage() {
       <p className={para}>
         The jumpsuit was my bug, not the model&apos;s. The helper that built
         figure prompts appended the human crew&apos;s flight-suit paragraph to
-        every character, so Courts got two outfits and the human one won. The
+        every character, so the alien got two outfits and the human one won. The
         first lesson: check the text that actually reaches the model.
       </p>
       <Wide caption="Round 2: one prompt, five renders. The silhouette is close; the arms, membranes and uniform are not.">
@@ -806,7 +807,7 @@ export default function CourtsTheStormPage() {
         <Figure caption="The locked design: one tongue from the snout tip, organic bulging eyes, a sealed throat pouch, four arms with the web fused into them down to the tail, and the front-only smock.">
           <Shot
             name="final"
-            alt="Courts-The-Storm: a black-furred four-armed alien with an anteater snout, large amber eyes, a red throat pouch, grey membranes from the arms to a pointed tail, and a charcoal and orange front-only smock."
+            alt="The locked design: a black-furred four-armed alien with an anteater snout, large amber eyes, a red throat pouch, grey membranes from the arms to a pointed tail, and a charcoal and orange front-only smock."
           />
         </Figure>
       </div>
@@ -822,15 +823,15 @@ export default function CourtsTheStormPage() {
       <p className={para}>
         My first expression set acted with the eyes: narrowing, widening,
         glaring. The story rules that out. The narrator feels &ldquo;two massive
-        eyes, each fully the size of my own head&rdquo;, and Courts is
+        eyes, each fully the size of my own head&rdquo;, and he is
         &ldquo;physiologically incapable of blinking.&rdquo; His eyes only
         point. Real animals cover both halves: a tarsier&apos;s eyes are so
         large they can&apos;t move in their sockets, and a chameleon&apos;s lids
-        are fused to the eyeball, so it can&apos;t blink. Courts gets
-        tarsier-scale eyes in chameleon turrets, and his acting moves to the
-        throat sac, inflation, the tongue and posture. That is a better acting
-        problem anyway: a partner the human beside him literally can&apos;t read
-        by his face.
+        are fused to the eyeball, so it can&apos;t blink. He gets tarsier-scale
+        eyes in chameleon turrets, and his acting moves to the throat sac,
+        inflation, the tongue and posture. That is a better acting problem
+        anyway: a partner the human beside him literally can&apos;t read by his
+        face.
       </p>
 
       <h3 className={h3}>A tail that moves, with the web still on it</h3>
@@ -960,7 +961,7 @@ export default function CourtsTheStormPage() {
         <Figure caption="The result: warp 400, cleanup seed 9741. The tail curves and swings, a thin seam inside the membrane, with a free tuft at the tip.">
           <Shot
             name="tail-final"
-            alt="Courts with huge round eyes, arms spread; below the smock the membrane follows a thin tail curving to the right, ending in a bushy tuft."
+            alt="The character with huge round eyes, arms spread; below the smock the membrane follows a thin tail curving to the right, ending in a bushy tuft."
           />
         </Figure>
       </div>
@@ -1058,8 +1059,8 @@ export default function CourtsTheStormPage() {
       <p className={para}>
         The next stage is keeping him on-model across poses and expressions: the
         eyes, the dataset and the LoRA are on{" "}
-        <Link href="/technical-art/courts-lora">
-          Training a LoRA for Courts-The-Storm
+        <Link href="/technical-art/character-lora">
+          Training a LoRA for a generated character
         </Link>
         . After that come two deliberate experiments on the snout tip: a second,
         smaller tongue, and variants of the opening. More on the tooling behind

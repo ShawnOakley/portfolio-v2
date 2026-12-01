@@ -6,16 +6,16 @@ import { Callout } from "@/components/ui/Callout";
 import { Figure } from "@/components/ui/Figure";
 
 export const metadata: Metadata = {
-  title: "Training a LoRA for Courts-The-Storm",
+  title: "Training a LoRA for a generated character",
   description:
-    "A running log: locking an alien character's canon, solving his eyes with photo references, and building a dataset a LoRA can learn from.",
+    "Part two of a proof-of-concept game-asset workflow: locking the test character's canon, solving his eyes with photo references, and building a dataset a LoRA can learn from.",
 };
 
 const h2 = "mt-site-7 text-step-2";
 const h3 = "mt-site-5 text-step-1";
 const para = "mt-site-3";
 
-/** Web copies of the renders, in public/technical-art/courts/. */
+/** Web copies of the renders, in public/technical-art/character/. */
 const SHOTS = {
   "lora-expr-eyes": [1600, 378],
   "lora-eyes-size": [1496, 607],
@@ -70,7 +70,7 @@ type ShotName = keyof typeof SHOTS;
 /** A render that opens full size when clicked. */
 function Shot({ name, alt }: { name: ShotName; alt: string }) {
   const [width, height] = SHOTS[name];
-  const src = `/technical-art/courts/${name}.webp`;
+  const src = `/technical-art/character/${name}.webp`;
   return (
     <a href={src} className="block">
       <Image
@@ -100,19 +100,21 @@ function Wide({
   );
 }
 
-export default function CourtsLoraPage() {
+export default function CharacterLoraPage() {
   return (
     <>
       <BackLink href="/technical-art" label="Back to Technical Art" />
-      <h1>Training a LoRA for Courts-The-Storm</h1>
+      <h1>Training a LoRA for a generated character</h1>
       <p className="lede">
         The second part of{" "}
-        <Link href="/technical-art/courts-the-storm">
-          Designing Courts-The-Storm
+        <Link href="/technical-art/character-from-description">
+          Game character from a written description
         </Link>
-        . That page ends with a locked design. This one is about keeping him
-        on-model across every pose and expression a game needs, which means
-        training a LoRA, which means first deciding exactly what he is.
+        , a proof-of-concept workflow for creating game assets from a physical
+        description, tested on an alien character I wrote. That page ends with a
+        locked design. This one is about keeping him on-model across every pose
+        and expression a game needs, which means training a LoRA, which means
+        first deciding exactly what he is.
       </p>
       <div className="mt-site-4">
         <Callout kind="note">
@@ -146,7 +148,7 @@ export default function CourtsLoraPage() {
         unsettled feature becomes noise the model averages over. So the figure
         has to be settled first. The tail is settled: a thin ridge inside the
         membrane, posed with a code warp (the{" "}
-        <Link href="/technical-art/courts-the-storm#tail-update">
+        <Link href="/technical-art/character-from-description#tail-update">
           tail update
         </Link>{" "}
         has the full story). The eyes took longer.
@@ -156,7 +158,7 @@ export default function CourtsLoraPage() {
       <h3 className={h3}>1. Re-read the source</h3>
       <p className={para}>
         My first expression set acted with the eyes: narrowing, widening,
-        glaring. They read well, and they were wrong. The story says Courts is
+        glaring. They read well, and they were wrong. The story says he is
         &ldquo;physiologically incapable of blinking&rdquo; and turns to look
         &ldquo;with the exact same unblinking expression.&rdquo; His eyes point;
         they don&apos;t emote. That turned the eyes from an acting tool into
@@ -166,7 +168,7 @@ export default function CourtsLoraPage() {
       <Wide caption="The first expression set. The model acted with the eyelids and brows, which the story rules out.">
         <Shot
           name="lora-expr-eyes"
-          alt="Seven expressions of Courts: neutral, happy, worried, angry, speaking, speaking loudly and inflated; several narrow or widen the eyes."
+          alt="Seven expressions of the character: neutral, happy, worried, angry, speaking, speaking loudly and inflated; several narrow or widen the eyes."
         />
       </Wide>
 
@@ -181,8 +183,8 @@ export default function CourtsLoraPage() {
           chameleon&apos;s
         </a>{" "}
         lids are fused to the eyeball, so it can&apos;t blink, and each eye
-        turns on its own. Courts gets both: tarsier-scale eyes in chameleon
-        turrets, set high on the skull.
+        turns on its own. He gets both: tarsier-scale eyes in chameleon turrets,
+        set high on the skull.
       </p>
 
       <h3 className={h3}>3. Size by edit</h3>
@@ -321,9 +323,9 @@ export default function CourtsLoraPage() {
         The frills went for a canon reason. In my renders they had become a
         crinkled brown band between the fur and the iris that I couldn&apos;t
         name: not hair, not eye surface. The closest thing it resembled was a
-        fleshy eyelid rim, and Courts has no lids. In the reference photo the
-        real structures sit at the pupil&apos;s edge, and the model never put
-        them there.
+        fleshy eyelid rim, and he has no lids. In the reference photo the real
+        structures sit at the pupil&apos;s edge, and the model never put them
+        there.
       </p>
       <p className={para}>
         The ragged texture was worth keeping, so I moved it outside the eyeball:
@@ -341,7 +343,7 @@ export default function CourtsLoraPage() {
       <Wide caption="The same tufts on the full figure. Seed 9783 (right) is canon.">
         <Shot
           name="lora-tufts"
-          alt="Four full figures of Courts, the last three with scruffy fur tufts on the head."
+          alt="Four full figures of the character, the last three with scruffy fur tufts on the head."
         />
       </Wide>
 
@@ -355,7 +357,7 @@ export default function CourtsLoraPage() {
         to image, like strands of fur. That makes the design something a dataset
         can actually hold. It also leaves a cheap variant slot for other
         Cinnabarians: the tufts can differ from the body fur, while the green
-        eye stays Courts&apos; own.
+        eye stays this character&apos;s own.
       </p>
 
       <h2 className={h2}>The dataset problem</h2>
@@ -427,10 +429,10 @@ export default function CourtsLoraPage() {
         smock.
       </p>
       <div className="mt-site-4 max-w-[28rem]">
-        <Figure caption="Courts-The-Storm, canon v1.">
+        <Figure caption="The character, canon v1.">
           <Shot
             name="canon-v1"
-            alt="Courts with huge green slit-pupil eyes and scruffy fur tufts on his head, arms spread, the membrane following a thin curving tail to a tuft, in a charcoal and orange smock."
+            alt="The character with huge green slit-pupil eyes and scruffy fur tufts on his head, arms spread, the membrane following a thin curving tail to a tuft, in a charcoal and orange smock."
           />
         </Figure>
       </div>

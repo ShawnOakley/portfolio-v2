@@ -39,6 +39,23 @@ const nextConfig = {
         destination: "/technical-art/:path*",
         permanent: true,
       },
+      // The character case study pages were renamed on 2026-12-01 to drop the
+      // character's name. Links shared before then keep working.
+      {
+        source: "/technical-art/courts-the-storm",
+        destination: "/technical-art/character-from-description",
+        permanent: true,
+      },
+      {
+        source: "/technical-art/courts-lora",
+        destination: "/technical-art/character-lora",
+        permanent: true,
+      },
+      {
+        source: "/technical-art/courts/:path*",
+        destination: "/technical-art/character/:path*",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

@@ -16,16 +16,16 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "Character LoRAs, ComfyUI on two GPUs, and a job server that records every render's verdict. The art is for a project I am making.",
   },
   {
-    title: "Designing Courts-The-Storm",
-    href: "/technical-art/courts-the-storm",
+    title: "Game character from a written description",
+    href: "/technical-art/character-from-description",
     summary:
-      "An alien character for Spinward, taken from a short story's description to a locked design by building and checking one component at a time.",
+      "A proof-of-concept workflow for creating game assets from a physical description, tested on an alien character I wrote: one component at a time, from the text to a locked design.",
   },
   {
-    title: "Training a LoRA for Courts-The-Storm",
-    href: "/technical-art/courts-lora",
+    title: "Training a LoRA for a generated character",
+    href: "/technical-art/character-lora",
     summary:
-      "A running log: settling his eyes with photo references, why pose edits break his anatomy, and the dataset a LoRA needs. In progress.",
+      "Part two of the same workflow, as a running log: settling the test character's eyes with photo references, why pose edits break his anatomy, and the dataset a LoRA needs. In progress.",
   },
   {
     title: "Gaussian splats",

@@ -91,13 +91,15 @@ test("the projection page returns to the technical art index", async ({
   );
 });
 
-test("the index lists the Courts case study and the infrastructure stub", async ({
+test("the index lists the character case study and the infrastructure stub", async ({
   page,
 }) => {
   await page.goto("/technical-art");
   await expect(
-    page.getByRole("link", { name: "Designing Courts-The-Storm" }),
-  ).toHaveAttribute("href", "/technical-art/courts-the-storm");
+    page.getByRole("link", {
+      name: "Game character from a written description",
+    }),
+  ).toHaveAttribute("href", "/technical-art/character-from-description");
   await expect(
     page.getByRole("heading", { level: 2, name: "Infrastructure" }),
   ).toBeVisible();
@@ -106,12 +108,12 @@ test("the index lists the Courts case study and the infrastructure stub", async 
   ).toHaveAttribute("href", "/technical-art/local-gpu-and-mcp");
 });
 
-test("the Courts case study opens with the story and links to the GPU page", async ({
+test("the character case study opens with the story and links to the GPU page", async ({
   page,
 }) => {
-  await page.goto("/technical-art/courts-the-storm");
+  await page.goto("/technical-art/character-from-description");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Designing Courts-The-Storm",
+    "Game character from a written description",
   );
   await expect(page.locator("blockquote").first()).toContainText(
     "three foot-tall flying squirrel",
@@ -138,23 +140,25 @@ test("the Courts case study opens with the story and links to the GPU page", asy
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Local GPU and MCP job server",
   );
-  await page.getByRole("link", { name: "Designing Courts-The-Storm" }).click();
-  await expect(page).toHaveURL(/\/technical-art\/courts-the-storm$/);
+  await page
+    .getByRole("link", { name: "Game character from a written description" })
+    .click();
+  await expect(page).toHaveURL(/\/technical-art\/character-from-description$/);
 });
 
-test("the LoRA page loads its renders and links both Courts pages together", async ({
+test("the LoRA page loads its renders and links both character pages together", async ({
   page,
 }) => {
   await page.goto("/technical-art");
   await page
-    .getByRole("link", { name: "Training a LoRA for Courts-The-Storm" })
+    .getByRole("link", { name: "Training a LoRA for a generated character" })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Training a LoRA for Courts-The-Storm",
+    "Training a LoRA for a generated character",
   );
   const images = page.locator("main img");
   await expect(images).toHaveCount(15);
-  await expect(page.getByText("Courts-The-Storm, canon v1.")).toBeVisible();
+  await expect(page.getByText("The character, canon v1.")).toBeVisible();
   await expect(
     page
       .getByRole("figure")
@@ -169,11 +173,29 @@ test("the LoRA page loads its renders and links both Courts pages together", asy
   }
   await page
     .getByRole("main")
-    .getByRole("link", { name: "Designing Courts-The-Storm" })
+    .getByRole("link", { name: "Game character from a written description" })
     .click();
-  await expect(page).toHaveURL(/\/technical-art\/courts-the-storm$/);
+  await expect(page).toHaveURL(/\/technical-art\/character-from-description$/);
   await page
-    .getByRole("link", { name: "Training a LoRA for Courts-The-Storm" })
+    .getByRole("link", { name: "Training a LoRA for a generated character" })
     .click();
-  await expect(page).toHaveURL(/\/technical-art\/courts-lora$/);
+  await expect(page).toHaveURL(/\/technical-art\/character-lora$/);
+});
+
+test("old character page links redirect to the renamed pages", async ({
+  page,
+}) => {
+  const moves: [string, string][] = [
+    [
+      "/technical-art/courts-the-storm",
+      "/technical-art/character-from-description",
+    ],
+    ["/technical-art/courts-lora", "/technical-art/character-lora"],
+    ["/technical-art/courts/final.webp", "/technical-art/character/final.webp"],
+  ];
+  for (const [from, to] of moves) {
+    const response = await page.request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(to);
+  }
 });

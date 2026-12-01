@@ -56,8 +56,8 @@ export default function LocalGpuAndMcpPage() {
       <h2 className="mt-site-7 text-step-2">Used by</h2>
       <ul className="mt-site-3">
         <li>
-          <Link href="/technical-art/courts-the-storm">
-            Designing Courts-The-Storm
+          <Link href="/technical-art/character-from-description">
+            Game character from a written description
           </Link>
           , a character design built from scripted image edits.
         </li>
