@@ -13,7 +13,7 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
     title: "AI art pipeline",
     href: "/technical-art/ai-art-pipeline",
     summary:
-      "Character LoRAs, ComfyUI on two GPUs, and a job server that records every render's verdict. The art is for a visual novel I am making.",
+      "Character LoRAs, ComfyUI on two GPUs, and a job server that records every render's verdict. The art is for a project I am making.",
   },
   {
     title: "Gaussian splats",
