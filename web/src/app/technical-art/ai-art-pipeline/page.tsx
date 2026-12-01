@@ -50,8 +50,8 @@ export default function AiArtPipelinePage() {
       <BackLink href="/technical-art" label="Back to Technical Art" />
       <h1>AI art pipeline</h1>
       <p className="lede">
-        Character art for a visual novel I am making. Each character has a LoRA
-        I trained, renders run in ComfyUI on two PCs, and a small job server
+        Character art for a project I am making. Each character has a LoRA I
+        trained, renders run in ComfyUI on two PCs, and a small job server
         records what was rendered, where, and whether it passed.
       </p>
 
