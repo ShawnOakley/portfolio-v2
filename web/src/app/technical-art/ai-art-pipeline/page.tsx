@@ -119,6 +119,45 @@ export default function AiArtPipelinePage() {
         reads the same catalog.
       </p>
 
+      <h2 className={h2}>Detail passes</h2>
+      <p className={para}>
+        Faces are fixed by inpainting a crop, not the whole picture. A face
+        detector finds the head; its box becomes an oval mask that reaches below
+        the jaw. The crop is a square about 2.6 times the face radius, scaled up
+        to 1024 pixels, redrawn at a denoise around 0.55, and pasted back. Teeth
+        get their own mouth-only pass at a lower strength.
+      </p>
+      <p className={para}>
+        Where a mask&apos;s soft edge crosses the lips or the profile, old and
+        new features mix and the face looks doubled. The fix was separate mask
+        shapes for brows and eyes, cheeks, and lips, each with a 2.2-pixel
+        feather. Each mask is checked by measuring its alpha on the lips (fully
+        opaque) and on the nose (zero).
+      </p>
+      <p className={para}>
+        Every expression is a face-only pass over the same neutral portrait, so
+        the hair, outfit and outline stay identical across the set. Upscaling
+        blends 4x-UltraSharp at 0.45 over a Lanczos resize, because the model
+        alone rings around eyes and edges.
+      </p>
+
+      <h2 className={h2}>Checks after rendering</h2>
+      <p className={para}>
+        Each shot is rendered with three to six seeds, and every pick is
+        inspected zoomed in: teeth, the jaw and profile edge, and small details
+        that tend to vanish. A script scores each patch&apos;s sharpness against
+        the picture it goes into, and anything under 0.95 is sharpened.
+      </p>
+      <p className={para}>
+        Cutouts get their halos removed by subtracting the known studio
+        background from the soft edge pixels, never by spreading the nearest
+        solid colour. A whole-figure halo test missed halos in hair against
+        light outfits, so the head is checked on its own. When a set of pictures
+        shares one head, the install script asserts that the head is identical
+        pixel for pixel in every shot and that nothing changed outside the
+        edited area.
+      </p>
+
       <h2 className={h2}>Two GPUs</h2>
       <p className={para}>
         The main PC has an RTX 3080 with 12 GB and runs the character renders. A
@@ -145,12 +184,14 @@ export default function AiArtPipelinePage() {
         approval.
       </p>
 
-      {/* Example images go here: SFW character concepts, once chosen. */}
+      {/* Example images go here once chosen. Each Figure caption keeps the
+          sentence below: made with Qwen, not the trained LoRAs. */}
       <h2 className={h2}>Examples</h2>
       <div className="mt-site-4">
         <Callout kind="limit">
-          No images are shown yet. Example character concepts will be added once
-          they are chosen.
+          No images are shown yet. The examples will be character concepts for
+          Spinward, a separate Unreal prototype. They are made with Qwen, not
+          with the character LoRAs described above.
         </Callout>
       </div>
     </>
