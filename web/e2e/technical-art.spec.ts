@@ -157,7 +157,10 @@ test("the LoRA page loads its renders and links both character pages together", 
     "Training a LoRA for a generated character",
   );
   const images = page.locator("main img");
-  await expect(images).toHaveCount(15);
+  await expect(images).toHaveCount(26);
+  await expect(
+    page.getByText("Canon v3, the current canon.", { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("The character, canon v1.")).toBeVisible();
   await expect(
     page

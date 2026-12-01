@@ -32,6 +32,17 @@ const SHOTS = {
   "lora-tufts": [1328, 545],
   "canon-v1": [832, 1248],
   "lora-tongue": [1320, 1168],
+  "col-body": [1600, 337],
+  "col-eye-merged": [1600, 324],
+  "col-eye-zones": [1140, 732],
+  "col-mix": [1600, 303],
+  "col-round3-bodies": [1164, 482],
+  "col-round3-eyes": [1600, 873],
+  "col-darkred": [1600, 259],
+  "col-pouch": [1125, 536],
+  "col-cape": [1600, 525],
+  "canon-v2": [832, 1248],
+  "canon-v3": [832, 1248],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -119,9 +130,9 @@ export default function CharacterLoraPage() {
       <div className="mt-site-4">
         <Callout kind="note">
           A running log, updated as the work happens. Last updated 1 December
-          2026: the eyes are settled, canon v1 is locked, and{" "}
-          <a href="#tongue">the tongue&apos;s colour is picked</a>. No LoRA has
-          been trained yet.
+          2026: shape and eyes locked as canon v1, then{" "}
+          <a href="#colour">colour, through canon v2 to canon v3</a>, the
+          current canon. No LoRA has been trained yet.
         </Callout>
       </div>
 
@@ -418,15 +429,15 @@ export default function CharacterLoraPage() {
         </Callout>
       </div>
 
-      <h2 className={h2}>The canon decision</h2>
+      <h2 className={h2}>Canon v1: shape and eyes</h2>
       <p className={para}>
-        Canon v1, locked on 1 December 2026: the figure the LoRA learns from.
-        Green mottled eyes with a brown cracked halo around a horizontal slit,
-        lidless and unblinking. A strip of scruffy tufts down the top of the
-        head. One tongue from the snout tip, the sealed throat pouch, four arms
-        with the web fused into them, and the web running to a tail that is a
-        thin ridge inside it, curving out to a free tuft. The soft, front-only
-        smock.
+        Canon v1, locked on 1 December 2026, settled the shape and the eyes.
+        Colour came after it, below. Green mottled eyes with a brown cracked
+        halo around a horizontal slit, lidless and unblinking. A strip of
+        scruffy tufts down the top of the head. One tongue from the snout tip,
+        the sealed throat pouch, four arms with the web fused into them, and the
+        web running to a tail that is a thin ridge inside it, curving out to a
+        free tuft. The soft, front-only smock.
       </p>
       <div className="mt-site-4 max-w-[28rem]">
         <Figure caption="The character, canon v1.">
@@ -494,9 +505,190 @@ export default function CharacterLoraPage() {
       <p className={para}>
         When an edit changes a part&apos;s colour, check that it didn&apos;t
         change its size too, and pin the size to a landmark in the image. The
-        pick is blue-purple with orange flecks, slender; both seeds work. It
-        will go onto the final body palette once that is chosen.
+        pick is blue-purple with orange flecks, slender; both seeds work.
       </p>
+
+      <h2 id="colour" className={`${h2} scroll-mt-site-6`}>
+        Colour: from canon v1 to canon v3
+      </h2>
+      <p className={para}>
+        Canon v1 has more colour zones than a creature usually does: body fur,
+        membranes, throat pouch, the head tufts and a two-zone eye. I ran colour
+        on two separate axes, each changing one thing. The body axis changed
+        fur, membranes, tufts and pouch and held the eyes; the eye axis changed
+        only the eyes. The uniform&apos;s charcoal and orange were named as
+        fixed in every prompt: those colours belong to the service, not the
+        species.
+      </p>
+      <Wide caption="The body axis: seven palettes on canon v1 (left). Shape, pose, tail, smock and eyes all held, and the head tufts took their own colour.">
+        <Shot
+          name="col-body"
+          alt="Eight full figures in different palettes: black, oil-slick teal, red, slate blue, black with yellow stripes, sand, olive and pale pink."
+        />
+      </Wide>
+
+      <h3 className={h3}>Name every zone, or they merge</h3>
+      <p className={para}>
+        Colour-only eye edits flattened the two-zone eye. Amber came out solid
+        oxblood, teal came out solid teal, and violet recoloured only one eye.
+        The fix was to name each zone by its position: &ldquo;the outer iris
+        away from the slit is X; the cracked zone hugging the slit is Y; the
+        colour shifts gradually through the same cracks&rdquo;. Every result
+        then kept both zones. The accidental odd eye became a deliberate one:
+        one canon eye and one violet-yellow eye works.
+      </p>
+      <Wide caption="First eye recolours: each eye collapses to one flat colour, and violet changes only one eye.">
+        <Shot
+          name="col-eye-merged"
+          alt="Four close-ups: the canon two-zone eyes, then solid red, solid teal, and one violet eye beside one canon eye."
+        />
+      </Wide>
+      <div className="mt-site-4">
+        <Figure caption="The same recolours with each zone named by position. Every eye keeps its two zones and the cracked blend.">
+          <Shot
+            name="col-eye-zones"
+            alt="Nine close-ups of two-zone eyes in amber, teal and violet, plus odd pairs with one canon eye and one violet eye."
+          />
+        </Figure>
+      </div>
+
+      <h3 className={h3}>A palette as a template</h3>
+      <p className={para}>
+        Next I mixed the traits I liked from the body sheet: the oil-slick
+        sheen, lighter highlight streaks in the fur, a crimson-mustard pouch and
+        rust tufts. I wrote the palette as one template with named slots (fur,
+        streak, tufts, cape), so any mix is a fill-in, and so are other members
+        of the species. Lighter fur and membranes made the green eyes pop. One
+        trait went wrong: &ldquo;dark bottle-green bare skin on his arms&rdquo;
+        spread over the arms, legs and even the snout. He has no bare arm skin,
+        so the model had nowhere to put it except everywhere. A colour needs a
+        place that exists.
+      </p>
+      <Wide caption="Four palette mixes from one template, two seeds each, after canon v1 (left).">
+        <Shot
+          name="col-mix"
+          alt="Nine full figures: canon v1 and eight mixes with teal skin, rust tufts and dark or pale olive membranes."
+        />
+      </Wide>
+
+      <h3 className={h3}>The outside echoes the inside</h3>
+      <p className={para}>
+        The mixes happened to match the story&apos;s insides, orange muscle and
+        purple-blue veins, so I made it a rule: the exterior palette echoes the
+        interior. I took the light-bodied &ldquo;ash&rdquo; mix&apos;s contrast
+        into the dark &ldquo;rust&rdquo; one (a pale cape on the dark body, with
+        mottled skin showing through thinner fur), and chose eye colours by
+        value contrast: dark, saturated eyes on a light body, luminous eyes on a
+        dark one. I also tried the pupil as a third colour zone. It barely
+        registered: the slit is too thin for a colour to show at this size.
+      </p>
+      <div className="mt-site-4">
+        <Figure caption="Round 3 bodies: ash, rust, and two seeds moving ash's contrast into rust. All carry the new tongue.">
+          <Shot
+            name="col-round3-bodies"
+            alt="Four full figures with teal bodies, rust tufts and pale or dark olive membranes."
+          />
+        </Figure>
+      </div>
+      <Wide caption="Eye colours by value contrast. Top: dark eyes on the light body. Bottom: luminous eyes on the dark body.">
+        <Shot
+          name="col-round3-eyes"
+          alt="Ten upper-body close-ups with two-zone eyes in violet, cobalt, blood orange, chartreuse and ice blue."
+        />
+      </Wide>
+      <p className={para}>
+        Each of these was a stack of one-zone edits. Rather than restart the
+        batch when the tongue changed, I applied the picked tongue as a final
+        edit to every finished sample.
+      </p>
+
+      <h3 className={h3}>Extend an artefact until it reads as a choice</h3>
+      <p className={para}>
+        One eye had a red smear at the iris edge that wouldn&apos;t go away. So
+        I tried making it intentional: a gradient from blood red at the rim to
+        near-black at the centre, or a whole iris of dried-blood red. Neither
+        reached a true gradient, but both removed the smear. Dark red stays an
+        alternate look; a LoRA learns eye colour from its training images, so
+        only the reference images need it.
+      </p>
+      <Wide caption="The smeared eye (left), then two seeds each of a red gradient and a near-black red.">
+        <Shot
+          name="col-darkred"
+          alt="Five close-ups: a yellow eye with a red smear at the rim, then four deep red eyes."
+        />
+      </Wide>
+
+      <h3 className={h3}>Canon v2, and a hand pass</h3>
+      <p className={para}>
+        Canon v2 stacked single-zone edits on the rust body: the contrast fix,
+        the slender blue-purple tongue, chartreuse eyes with a red slit zone,
+        and finally the throat pouch restored to crimson-mustard after it had
+        drifted green.
+      </p>
+      <div className="mt-site-4">
+        <Figure caption="The pouch had drifted to green-ochre (left); a pouch-only edit restored crimson-mustard. Seed 9902 became canon v2.">
+          <Shot
+            name="col-pouch"
+            alt="Three figures with chartreuse eyes; the right two have a red and mustard throat pouch."
+          />
+        </Figure>
+      </div>
+      <p className={para}>
+        Two small things went to a hand paint-over in Photoshop instead of
+        another edit: an intense glow on the iris edges that smeared whenever it
+        was generated, and a streak of the snout&apos;s teal running up between
+        the eyes. That is a division of labour I&apos;ll keep: the model does
+        bulk and consistency, a hand pass does small precise effects, and doing
+        it on the reference image fixes it once for everything downstream.
+      </p>
+
+      <h3 className={h3}>Colour marks function</h3>
+      <p className={para}>
+        Revising v2, I put the oil-slick sheen back on the cape and recoloured
+        the cape to the pouch&apos;s crimson-mustard. That led to a new rule: he
+        inflates only where that mottled crimson-mustard tissue is. That means
+        the throat pouch, a strip down the front from neck to crotch, and the
+        glide membranes, which inflate as separate chambers divided by the
+        middle arm. The colour now tells you what the tissue does. This replaces
+        the earlier idea of his whole body puffing up like a pufferfish. One
+        question it opens is costume: the front-only smock covers that strip, so
+        it may need a vent or seam that shows it.
+      </p>
+      <Wide caption="Canon v2 (left), then the cape as a crimson-to-mustard gradient and as pouch-style mottling, two seeds each.">
+        <Shot
+          name="col-cape"
+          alt="Five figures: one with a pale cape, then four with crimson and mustard membranes, two smooth and two mottled."
+        />
+      </Wide>
+      <p className={para}>
+        I also tried matching the tongue to the pouch. It stayed slender, but it
+        blended into the pouch and cape behind it, and it broke the new rule:
+        crimson-mustard should mean &ldquo;inflatable&rdquo;, and the tongue
+        doesn&apos;t inflate. So the tongue stays blue-purple, a different organ
+        in a different colour.
+      </p>
+
+      <h3 className={h3}>Canon v3</h3>
+      <p className={para}>
+        Canon v3 is canon v2 with the mottled crimson-mustard cape, the
+        oil-slick sheen back over it, and the blue-purple tongue kept. This is
+        the current canon and the figure the LoRA dataset will start from. It is
+        going through the hand paint-over next.
+      </p>
+      <div className="mt-site-4 grid max-w-[44rem] gap-site-4 sm:grid-cols-2">
+        <Figure caption="Canon v2.">
+          <Shot
+            name="canon-v2"
+            alt="The character with a dark teal body, rust tufts, chartreuse eyes, a crimson-mustard pouch, a blue-purple tongue and pale olive membranes."
+          />
+        </Figure>
+        <Figure caption="Canon v3, the current canon.">
+          <Shot
+            name="canon-v3"
+            alt="The same character with mottled crimson and mustard membranes carrying an oil-slick sheen, and a slender blue-purple tongue."
+          />
+        </Figure>
+      </div>
     </>
   );
 }
