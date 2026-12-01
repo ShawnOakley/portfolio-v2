@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function SplatsPage() {
   return (
     <>
-      <BackLink href="/graphics" label="Back to Graphics" />
+      <BackLink href="/technical-art" label="Back to Technical Art" />
       <h1>Gaussian splats</h1>
       <p className="lede">
         I worked with Gaussian splats at Hover, on the web modeling tools. The

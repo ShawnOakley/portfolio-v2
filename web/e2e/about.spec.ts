@@ -10,7 +10,7 @@ test("about states the work and how to reach him", async ({ page }) => {
   expect(pdf.headers()["content-type"] ?? "").toContain("pdf");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("About");
   await expect(page.locator("main .lede")).toHaveText(
-    "I practiced law at Morrison & Foerster and Paul Hastings, then spent over a decade as a software engineer. I now build legal AI tools, starting with a citation checker for briefs.",
+    "I practiced law at Morrison & Foerster and Paul Hastings, then spent over a decade as a software engineer. I now build AI pipelines: a citation checker for legal briefs, and a character art pipeline for a game.",
   );
   await expect(page.getByRole("heading", { name: "Additional" })).toHaveCount(
     0,
@@ -29,22 +29,22 @@ test("about states the work and how to reach him", async ({ page }) => {
   ).toHaveCount(0);
 
   const legal = page.getByRole("main").getByRole("link", { name: "Legal AI" });
-  const graphics = page
+  const technicalArt = page
     .getByRole("main")
-    .getByRole("link", { name: "Graphics", exact: true });
+    .getByRole("link", { name: "Technical Art", exact: true });
   await expect(legal).toHaveCount(0);
   await projects.click();
   await expect(projects).toHaveAttribute("aria-expanded", "true");
   await expect(legal).toHaveCount(1);
   await expect(legal).toHaveAttribute("href", "/cite-checker");
-  await expect(graphics).toHaveCount(1);
-  await expect(graphics).toHaveAttribute("href", "/graphics");
+  await expect(technicalArt).toHaveCount(1);
+  await expect(technicalArt).toHaveAttribute("href", "/technical-art");
 
   await law.click();
   await expect(law).toHaveAttribute("aria-expanded", "true");
   await expect(legal).toHaveCount(2);
   await expect(legal.nth(1)).toHaveAttribute("href", "/cite-checker");
-  await expect(graphics).toHaveCount(1);
+  await expect(technicalArt).toHaveCount(1);
   await expect(
     page.getByRole("heading", {
       name: "Volunteer, unlawful detainer answer clinic",

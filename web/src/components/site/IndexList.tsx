@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Ruled index shared by Learn, Graphics, and the design notes. */
+/** Ruled index shared by Learn, Technical Art, and the design notes. */
 export const indexTitle = "font-serif text-step-1 font-semibold";
 export const indexSummary = "mt-site-1 text-ink-soft";
 

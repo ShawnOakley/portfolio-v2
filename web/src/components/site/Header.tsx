@@ -9,7 +9,7 @@ import { ThemeControl } from "./ThemeControl";
 const NAV = [
   { href: "/about", label: "About" },
   { href: "/cite-checker", label: "Legal AI" },
-  { href: "/graphics", label: "Graphics" },
+  { href: "/technical-art", label: "Technical Art" },
   { href: "/learn", label: "Learn" },
   { href: "/notes", label: "Notes" },
 ];
