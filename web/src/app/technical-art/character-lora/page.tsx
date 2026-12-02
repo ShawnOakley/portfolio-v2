@@ -1136,13 +1136,32 @@ export default function CharacterLoraPage() {
         </li>
       </ul>
 
+      <h3 className={h3}>Krea 2: a slow probe, and the wrong conclusion</h3>
+      <p className={para}>
+        The plan was to train Krea 2 on the same images for comparison. Before
+        committing to a full run I timed a 20-step probe. It ran at about 62
+        seconds a step, against Anima&apos;s 1.5, which pointed to a 14-hour
+        run, and I stopped there, blaming the hardware.
+      </p>
+      <p className={para}>
+        That was wrong. An earlier character project had already trained Krea 2
+        on this same PC, at the same resolution and length, in about 2 hours.
+        The difference was configuration: that run swapped the maximum number of
+        model blocks out of the GPU (the probe swapped fewer, leaving the card
+        almost full), read the model from a faster drive, and paused ComfyUI
+        completely rather than only unloading its models. Whether to rerun Krea
+        2 with that recipe is an open decision. Two lessons: time a short probe
+        before any long run, and check your own past runs before setting up a
+        &ldquo;new&rdquo; trainer. The answer was already in my notes.
+      </p>
+
       <h3 className={h3}>Next</h3>
       <p className={para}>
-        A run on Krea 2 with the same dataset, for comparison. Then a v2 dataset
-        aimed at the misses: more images where all four hands are separate and
-        visible, with the lower pair clearly off the membrane edge; captions
-        that say &ldquo;four arms in two pairs, upper and lower&rdquo; every
-        time; and more close-ups, including a distended pouch.
+        An Anima v2 with a dataset aimed at the misses: more images where all
+        four hands are separate and visible, with the lower pair clearly off the
+        membrane edge; captions that say &ldquo;four arms in two pairs, upper
+        and lower&rdquo; every time; and more close-ups, including a distended
+        pouch.
       </p>
     </>
   );
