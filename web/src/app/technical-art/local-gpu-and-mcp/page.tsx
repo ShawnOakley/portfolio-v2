@@ -136,13 +136,21 @@ export default function LocalGpuAndMcpPage() {
         run together. The runner also has After Effects job kinds, built but not
         yet tested.
       </p>
-      <div className="mt-site-4">
-        <Callout kind="limit">
-          Photoshop jobs are not yet tools on the live MCP server. The tools are
-          written and tested but not merged, so Photoshop jobs still go through
-          the runner&apos;s own submit script.
-        </Callout>
-      </div>
+
+      <h3 className="mt-site-5 text-step-1">
+        Photoshop jobs on the MCP server
+      </h3>
+      <p className={para}>
+        Photoshop jobs now go through the same job server as ComfyUI renders.
+        Two tools wrap the runner. One reports whether the second PC is ready:
+        someone signed in at its desktop, the worker task, Photoshop open, the
+        GPU&apos;s free memory and ComfyUI&apos;s queue, and any Adobe app open
+        on the main PC, since the licence allows only one PC at a time. The
+        other submits a job, and it holds the job if ComfyUI on that PC is busy
+        or an Adobe app is open on the main PC. A Photoshop job is recorded like
+        a render, so the same tools report its status, record a verdict and
+        retry it.
+      </p>
 
       <h2 className="mt-site-7 text-step-2">Running the second PC</h2>
       <p className={para}>
