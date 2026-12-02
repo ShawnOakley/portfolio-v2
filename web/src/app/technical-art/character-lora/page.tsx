@@ -55,7 +55,7 @@ const SHOTS = {
   "hand-vent": [692, 614],
   "canon-v3-paint": [832, 1248],
   "hand-vent-wide": [692, 614],
-  "canon-v4-wide": [832, 1248],
+  "canon-v5": [832, 1248],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -145,8 +145,8 @@ export default function CharacterLoraPage() {
           A running log. Last updated 1 December 2026: shape and eyes locked as
           canon v1; <a href="#colour">colour</a> through canon v2 and v3; then{" "}
           <a href="#hand-pass">a smock vent and a hand pass</a> for canon v4,
-          the current canon. Posing for the dataset has started. No LoRA has
-          been trained yet.
+          and a wider vent for canon v5, the current canon. Posing for the
+          dataset has started. No LoRA has been trained yet.
         </Callout>
       </div>
 
@@ -698,7 +698,7 @@ export default function CharacterLoraPage() {
       </div>
 
       <h2 id="hand-pass" className={`${h2} scroll-mt-site-6`}>
-        Canon v4: the vent and the hand pass
+        Canon v4 and v5: the vent and the hand pass
       </h2>
 
       <h3 className={h3}>A uniform cut around inflation</h3>
@@ -834,7 +834,7 @@ export default function CharacterLoraPage() {
         hand fixes, and the model decided where the straps and insignia went.
         The hand vent is exact to the spec and carries every fix. Its weakness
         is width: at full-figure size it is so narrow it reads as a dotted line.
-        I chose the hand vent, and then widened it.
+        I chose the hand vent, and that became canon v4. Then I widened it.
       </p>
 
       <h3 className={h3}>Widening it</h3>
@@ -884,11 +884,12 @@ export default function CharacterLoraPage() {
         </li>
       </ul>
 
-      <h3 className={h3}>Canon v4</h3>
+      <h3 className={h3}>Canon v4 and v5</h3>
       <p className={para}>
-        Canon v4 is the wide hand-painted vent on the hand paint-over of canon
-        v3, kept as a layered PSD so every fix stays separate. It is the current
-        canon, and the figure the LoRA dataset starts from.
+        Canon v4 is the narrow hand-painted vent on the hand paint-over of canon
+        v3. Canon v5 is the same figure with the wide vent, kept as a layered
+        PSD so every fix stays separate. Canon v5 is the current canon, and the
+        figure the LoRA dataset starts from.
       </p>
       <div className="mt-site-4 grid max-w-[44rem] gap-site-4 sm:grid-cols-2">
         <Figure caption="Canon v3 after the hand paint-over.">
@@ -897,9 +898,9 @@ export default function CharacterLoraPage() {
             alt="The character after the paint-over: organic snout, four claws on each hand, a thin tail seam and glowing iris edges."
           />
         </Figure>
-        <Figure caption="Canon v4, the current canon.">
+        <Figure caption="Canon v5, the current canon.">
           <Shot
-            name="canon-v4-wide"
+            name="canon-v5"
             alt="The same character with a wide orange-piped vent down the smock showing mottled crimson-mustard skin, and the badge on the left chest."
           />
         </Figure>
