@@ -61,6 +61,9 @@ const SHOTS = {
   "pilot-backlegs": [996, 545],
   "pilot-expr-infl": [1600, 275],
   "pilot-poses": [1440, 840],
+  "train-dataset": [1200, 1726],
+  "train-qa": [1600, 910],
+  "train-final": [1600, 458],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -152,7 +155,8 @@ export default function CharacterLoraPage() {
           <a href="#hand-pass">a smock vent and a hand pass</a> for canon v4,
           and a wider vent for canon v5, the current canon; then{" "}
           <a href="#pilot">a pilot dataset</a> of views, expressions and warped
-          poses. No LoRA has been trained yet.
+          poses; then the full dataset and{" "}
+          <a href="#training">the first LoRA</a>, trained and tested.
         </Callout>
       </div>
 
@@ -1016,13 +1020,130 @@ export default function CharacterLoraPage() {
         front.
       </p>
 
-      <h2 className={h2}>Training</h2>
-      <div className="mt-site-4">
-        <Callout kind="limit">
-          Not started. The pilot dataset is being assembled. This section will
-          cover the check renders and the verdicts once there are any.
-        </Callout>
-      </div>
+      <h2 id="training" className={`${h2} scroll-mt-site-6`}>
+        The first LoRA
+      </h2>
+
+      <h3 className={h3}>Building the dataset</h3>
+      <p className={para}>
+        The full dataset took three rounds of generation and 113 candidates.
+        Every candidate went into a manifest with its method, seed, status and
+        the reason for any rejection, so every image can be traced and the
+        counts per slot steered each round. The split between the machines held:
+        the main PC made whatever a prompt can hold (expressions, settings,
+        lighting), and the second PC made anything geometric or precise (poses
+        with rigid limbs, the inflation chambers painted by hand).
+      </p>
+      <p className={para}>
+        Judging was kept apart from generating. A separate review pass opened
+        every candidate at full size against written acceptance rules, three
+        times, and rejected about half: tongues gone thick, doubled or missing,
+        eyelids invented by a look-away edit, figures floating above the floor,
+        near-duplicates, and every attempt at a cockpit, which always came out
+        as a capsule floating on grey. It caught faults I had waved through.
+      </p>
+      <p className={para}>
+        One worry was that the arms would be stuck in a T-pose, since canon has
+        them spread and edits keep the source pose. Drawing the pose didn&apos;t
+        work: a four-armed skeleton as a reference image leaked into the render
+        and left the pose unchanged. Asking the membrane to drape did:
+        &ldquo;hangs in loose folds like a lowered sail&rdquo; brought the arms
+        in on every seed with the membrane still attached. The final set has the
+        arms in on about half the full-body images.
+      </p>
+      <p className={para}>
+        The result was 51 training images and 6 held back for testing, one per
+        kind of shot. Each caption starts with a trigger word that carries the
+        fixed design, then names only what varies (view, arm pose, membrane,
+        expression, inflation, setting, lighting, framing), and it always states
+        the arm pose, so the model learns pose as a variable. The known gaps
+        going in: only two close-ups and no cockpit.
+      </p>
+      <Wide caption="The 51 training images: views, rigid-limb and draped poses, expressions, inflation, settings, lighting and two close-ups.">
+        <Shot
+          name="train-dataset"
+          alt="A grid of 51 images of the character in many poses, views, settings and lighting conditions."
+        />
+      </Wide>
+
+      <h3 className={h3}>Training on Anima</h3>
+      <p className={para}>
+        The first LoRA used the recipe from my earlier character LoRAs,
+        unchanged: Anima base, rank 32, 900 steps, with a checkpoint every 300.
+        It trained in about 25 minutes on the 3080. The test renders used the
+        six held-out captions, three prompts the dataset never showed (perched
+        on a railing, running on all fours, holding a lantern), and a baseline
+        with no LoRA and a plain description.
+      </p>
+      <Wide caption="Top row: no LoRA, from a plain description. Then checkpoints at 300 and 600 steps and the final one, on six held-out captions and three prompts the dataset never showed.">
+        <Shot
+          name="train-qa"
+          alt="A grid of 36 renders. The top row shows generic winged creatures; the three rows below show the character in each test prompt."
+        />
+      </Wide>
+      <p className={para}>
+        Without the LoRA, the description gives generic pterosaurs and
+        xenomorphs. Every row with the LoRA is recognisably him: the chartreuse
+        unblinking eyes with the red slit zone and no lids, the rust tufts, the
+        teal snout with its band, one slender blue-purple tongue, the smock with
+        its vent and orange trim, and the mottled cape with its sheen. It also
+        generalises: the three prompts it never saw all work. The final
+        checkpoint is the strongest, though the 300-step one is already
+        recognisable.
+      </p>
+      <Wide caption="The final checkpoint on four prompts: front view, holding a lantern, running on all fours, and arms folded in the med bay.">
+        <Shot
+          name="train-final"
+          alt="Four renders of the character: standing with wings spread, holding a lantern in a dark corridor, running on all fours, and in a med bay with arms folded."
+        />
+      </Wide>
+
+      <h3 className={h3}>What it missed</h3>
+      <ul className="mt-site-3 list-disc pl-site-5">
+        <li>
+          <strong>Four arms mostly collapse to two.</strong> In front views one
+          pair shows and the other is lost in the membrane. This is the most
+          important miss.
+        </li>
+        <li>
+          <strong>The close-up is weak:</strong> a floating head with the pouch
+          not distended, which fits having only two close-ups in training.
+        </li>
+        <li>
+          <strong>Context shots still float a little.</strong>
+        </li>
+        <li>
+          <strong>The look is flatter.</strong> Anima&apos;s ink-line style is
+          flatter than the painted Qwen images, and the membrane runs more
+          orange than crimson-mustard.
+        </li>
+      </ul>
+
+      <h3 className={h3}>What I learned</h3>
+      <ul className="mt-site-3 list-disc pl-site-5">
+        <li>
+          Captions should name only what varies, with the trigger carrying the
+          fixed design, and the arm pose stated every time.
+        </li>
+        <li>
+          Keep judging apart from generating. A review against written rules
+          rejected about half the candidates, including faults I had accepted.
+        </li>
+        <li>
+          Anatomy the base model has no prior for has to be unmissable in many
+          images, not just present. The lower pair of arms was often tucked into
+          the membrane, and the model mostly learned two.
+        </li>
+      </ul>
+
+      <h3 className={h3}>Next</h3>
+      <p className={para}>
+        A run on Krea 2 with the same dataset, for comparison. Then a v2 dataset
+        aimed at the misses: more images where all four hands are separate and
+        visible, with the lower pair clearly off the membrane edge; captions
+        that say &ldquo;four arms in two pairs, upper and lower&rdquo; every
+        time; and more close-ups, including a distended pouch.
+      </p>
     </>
   );
 }
