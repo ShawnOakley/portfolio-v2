@@ -140,8 +140,11 @@ export default function LocalGpuAndMcpPage() {
         <Callout kind="limit">
           Photoshop jobs are not yet tools on the MCP server: its job tool
           submits ComfyUI workflows only, so Photoshop jobs go through the
-          runner&apos;s own submit script for now. The paint-over and posing
-          themselves are done by hand; Puppet Warp and Liquify are interactive.
+          runner&apos;s own submit script for now. Posing is still done by hand,
+          because Puppet Warp and Liquify are interactive. The paint-over fixes
+          were scripted, one layer each (see the{" "}
+          <Link href="/technical-art/character-lora#hand-pass">hand pass</Link>
+          ).
         </Callout>
       </div>
 

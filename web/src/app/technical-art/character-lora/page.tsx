@@ -43,6 +43,19 @@ const SHOTS = {
   "col-cape": [1600, 525],
   "canon-v2": [832, 1248],
   "canon-v3": [832, 1248],
+  "vent-generated": [1600, 639],
+  "vent-generated-short": [1050, 686],
+  "vent-compare": [1600, 639],
+  "hand-snout": [912, 484],
+  "hand-badge": [772, 354],
+  "hand-claws-left": [782, 384],
+  "hand-brow": [672, 430],
+  "hand-tail": [572, 554],
+  "hand-glow": [1188, 274],
+  "hand-vent": [692, 614],
+  "canon-v3-paint": [832, 1248],
+  "hand-vent-wide": [692, 614],
+  "canon-v4-wide": [832, 1248],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -123,16 +136,17 @@ export default function CharacterLoraPage() {
         </Link>
         , a proof-of-concept workflow for creating game assets from a physical
         description, tested on an alien character I wrote. That page ends with a
-        locked design. This one is about keeping him on-model across every pose
-        and expression a game needs, which means training a LoRA, which means
-        first deciding exactly what he is.
+        locked design. This one is about keeping him on-model in every pose and
+        expression a game needs. That takes a LoRA, and a LoRA needs a canon
+        that is fully decided first.
       </p>
       <div className="mt-site-4">
         <Callout kind="note">
-          A running log, updated as the work happens. Last updated 1 December
-          2026: shape and eyes locked as canon v1, then{" "}
-          <a href="#colour">colour, through canon v2 to canon v3</a>, the
-          current canon. No LoRA has been trained yet.
+          A running log. Last updated 1 December 2026: shape and eyes locked as
+          canon v1; <a href="#colour">colour</a> through canon v2 and v3; then{" "}
+          <a href="#hand-pass">a smock vent and a hand pass</a> for canon v4,
+          the current canon. Posing for the dataset has started. No LoRA has
+          been trained yet.
         </Callout>
       </div>
 
@@ -417,27 +431,20 @@ export default function CharacterLoraPage() {
       <p className={para}>
         So the dataset poses should start from structure, not be repaired
         afterwards: posed versions of the code-drawn body plan, or code warps of
-        good frames, the two things that worked for the arms and the tail. That
-        is the next step.
+        good frames, the two things that worked for the arms and the tail. The
+        first pose made this way is in review: one smooth, locally rigid warp of
+        the whole image, so the membrane bends with the arms and cannot tear
+        away from them.
       </p>
-
-      <h2 className={h2}>Training</h2>
-      <div className="mt-site-4">
-        <Callout kind="limit">
-          Not started. This section will cover the dataset, the base model
-          chosen, the check renders and the verdicts, once there are any.
-        </Callout>
-      </div>
 
       <h2 className={h2}>Canon v1: shape and eyes</h2>
       <p className={para}>
-        Canon v1, locked on 1 December 2026, settled the shape and the eyes.
-        Colour came after it, below. Green mottled eyes with a brown cracked
-        halo around a horizontal slit, lidless and unblinking. A strip of
-        scruffy tufts down the top of the head. One tongue from the snout tip,
-        the sealed throat pouch, four arms with the web fused into them, and the
-        web running to a tail that is a thin ridge inside it, curving out to a
-        free tuft. The soft, front-only smock.
+        Canon v1 settled the shape and the eyes; colour came next. Green mottled
+        eyes with a brown cracked halo around a horizontal slit, lidless and
+        unblinking. A strip of scruffy tufts down the top of the head. One
+        tongue from the snout tip, the sealed throat pouch, four arms with the
+        web fused into them, and the web running to a tail that is a thin ridge
+        inside it, curving out to a free tuft. The soft, front-only smock.
       </p>
       <div className="mt-site-4 max-w-[28rem]">
         <Figure caption="The character, canon v1.">
@@ -477,7 +484,7 @@ export default function CharacterLoraPage() {
       </div>
 
       <h3 id="tongue" className={`${h3} scroll-mt-site-6`}>
-        Update, 1 December 2026: the tongue
+        The tongue: colour from the inside, width pinned
       </h3>
       <p className={para}>
         The tongue is the one part of his insides you see, so I took its colour
@@ -607,9 +614,9 @@ export default function CharacterLoraPage() {
         One eye had a red smear at the iris edge that wouldn&apos;t go away. So
         I tried making it intentional: a gradient from blood red at the rim to
         near-black at the centre, or a whole iris of dried-blood red. Neither
-        reached a true gradient, but both removed the smear. Dark red stays an
-        alternate look; a LoRA learns eye colour from its training images, so
-        only the reference images need it.
+        reached a true gradient, but both removed the smear. A gradient painted
+        in code inside a mask would get there, but that is too much work per
+        image for a dataset, so dark red stays an alternate look.
       </p>
       <Wide caption="The smeared eye (left), then two seeds each of a red gradient and a near-black red.">
         <Shot
@@ -639,7 +646,8 @@ export default function CharacterLoraPage() {
         was generated, and a streak of the snout&apos;s teal running up between
         the eyes. That is a division of labour I&apos;ll keep: the model does
         bulk and consistency, a hand pass does small precise effects, and doing
-        it on the reference image fixes it once for everything downstream.
+        it on the reference image fixes it once for everything downstream. The
+        hand pass itself is <a href="#hand-pass">further down</a>.
       </p>
 
       <h3 className={h3}>Colour marks function</h3>
@@ -647,12 +655,12 @@ export default function CharacterLoraPage() {
         Revising v2, I put the oil-slick sheen back on the cape and recoloured
         the cape to the pouch&apos;s crimson-mustard. That led to a new rule: he
         inflates only where that mottled crimson-mustard tissue is. That means
-        the throat pouch, a strip down the front from neck to crotch, and the
-        glide membranes, which inflate as separate chambers divided by the
-        middle arm. The colour now tells you what the tissue does. This replaces
-        the earlier idea of his whole body puffing up like a pufferfish. One
-        question it opens is costume: the front-only smock covers that strip, so
-        it may need a vent or seam that shows it.
+        the throat pouch, a strip down the front of his body, and the glide
+        membranes, which inflate as separate chambers divided by the middle arm.
+        The colour now tells you what the tissue does. This replaces the earlier
+        idea of his whole body puffing up like a pufferfish. One question it
+        opens is costume: the front-only smock covers that strip, so it may need
+        a vent or seam that shows it.
       </p>
       <Wide caption="Canon v2 (left), then the cape as a crimson-to-mustard gradient and as pouch-style mottling, two seeds each.">
         <Shot
@@ -671,9 +679,8 @@ export default function CharacterLoraPage() {
       <h3 className={h3}>Canon v3</h3>
       <p className={para}>
         Canon v3 is canon v2 with the mottled crimson-mustard cape, the
-        oil-slick sheen back over it, and the blue-purple tongue kept. This is
-        the current canon and the figure the LoRA dataset will start from. It is
-        going through the hand paint-over next.
+        oil-slick sheen back over it, and the blue-purple tongue kept. From here
+        it went to the hand pass.
       </p>
       <div className="mt-site-4 grid max-w-[44rem] gap-site-4 sm:grid-cols-2">
         <Figure caption="Canon v2.">
@@ -682,12 +689,228 @@ export default function CharacterLoraPage() {
             alt="The character with a dark teal body, rust tufts, chartreuse eyes, a crimson-mustard pouch, a blue-purple tongue and pale olive membranes."
           />
         </Figure>
-        <Figure caption="Canon v3, the current canon.">
+        <Figure caption="Canon v3.">
           <Shot
             name="canon-v3"
             alt="The same character with mottled crimson and mustard membranes carrying an oil-slick sheen, and a slender blue-purple tongue."
           />
         </Figure>
+      </div>
+
+      <h2 id="hand-pass" className={`${h2} scroll-mt-site-6`}>
+        Canon v4: the vent and the hand pass
+      </h2>
+
+      <h3 className={h3}>A uniform cut around inflation</h3>
+      <p className={para}>
+        The inflation rule created a costume problem. The front-only smock
+        covered the inflatable strip down his front, so it would hide that
+        tissue and squeeze it when it swelled. So the smock gets a centre vent
+        that shows the strip and lets it swell: the same logic as &ldquo;no hard
+        shells&rdquo; on the first page, the uniform cut around how the species
+        inflates. Then I shortened the strip, and the vent with it, to end on
+        the lower belly, so the panel below can close into a proper crotch piece
+        seamed to the thigh loops. Anatomy and garment changed together again.
+      </p>
+      <p className={para}>
+        I made the vent two ways on purpose, generated and hand-painted, to
+        compare them.
+      </p>
+      <Wide caption="Generated vents on canon v3, three seeds. The vent opens and the figure holds, but each seed handles the insignia differently; the right one cuts the round patch in half.">
+        <Shot
+          name="vent-generated"
+          alt="Canon v3 and three versions with an orange-piped vent down the smock showing mottled skin."
+        />
+      </Wide>
+      <div className="mt-site-4">
+        <Figure caption="The vent shortened to end on the lower belly. Seed 9941 (middle) closes the panel into a solid crotch piece; it became the generated pick.">
+          <Shot
+            name="vent-generated-short"
+            alt="Three figures; the right two have a shorter vent ending above a solid crotch piece."
+          />
+        </Figure>
+      </div>
+
+      <h3 className={h3}>The hand pass</h3>
+      <p className={para}>
+        Canon v3 went to Photoshop on the second PC. The &ldquo;hand&rdquo; pass
+        was mostly not brushwork. Each fix is its own layer over the untouched,
+        locked canon v3, so any fix can be hidden, compared or redone. The
+        precise ones are pixel patches computed by script: colour masks inside
+        polygons, mirrored or offset texture. Larger areas use Content-Aware
+        Fill, and a script assembles the layered PSD, driving Photoshop over its
+        COM interface. How jobs reach that PC is on{" "}
+        <Link href="/technical-art/local-gpu-and-mcp">
+          Local GPU and MCP job server
+        </Link>
+        .
+      </p>
+      <div className="mt-site-4 grid gap-site-4 sm:grid-cols-2">
+        <Figure caption="Snout. The tongue ran up over the snout; that strip is now snout skin, so the tongue leaves only from the ring. The glossy, chrome-like snout is softened to organic, mottled skin, and the band at the tip gets a safety-orange enamel ridge and a small stone.">
+          <Shot
+            name="hand-snout"
+            alt="Before and after close-ups of the snout: a blue strip over the snout disappears, the snout becomes matte teal, and the metal band gains an orange ridge."
+          />
+        </Figure>
+        <Figure caption="Badge. Fake lettering around the cross is filled with smock black: readable text at this size would never survive.">
+          <Shot
+            name="hand-badge"
+            alt="Before and after close-ups of the round badge: a ring of garbled lettering is replaced by plain black between two rings."
+          />
+        </Figure>
+        <Figure caption="Claws. The upper hands had three claws. A neighbouring claw is copied and offset, written only onto background pixels, so the new one sits behind the others.">
+          <Shot
+            name="hand-claws-left"
+            alt="Before and after close-ups of the upper left hand, with three claws and then four."
+          />
+        </Figure>
+        <Figure caption="Brow. The snout's teal bled up between the eyes into the head tufts; that strip is recoloured rust, and the teal now ends at the base of the snout.">
+          <Shot
+            name="hand-brow"
+            alt="Before and after close-ups between the eyes: green-teal strands become rust-orange tufts."
+          />
+        </Figure>
+      </div>
+      <p className={para}>
+        The tail took two attempts. Content-Aware Fill replaced the thick
+        in-membrane tail with new membrane texture, leaving a thin seam, but a
+        dark smudge stayed at the root. Copying membrane from lower down only
+        softened it, because that membrane was dark too. The fix worked row by
+        row: find the dark run, keep a 4-pixel ridge at its middle, and fill
+        each side by mirroring the clean membrane just outside it. The run edges
+        jumped from row to row, so they are smoothed over neighbouring rows
+        before filling.
+      </p>
+      <div className="mt-site-4 max-w-[30rem]">
+        <Figure caption="Tail. The thick tail inside the membrane becomes a thin seam; only the tuft past the edge stays bushy.">
+          <Shot
+            name="hand-tail"
+            alt="Before and after close-ups of the tail inside the membrane: a wide dark stripe becomes a thin line."
+          />
+        </Figure>
+      </div>
+      <p className={para}>
+        The iris glow took three. A mask built from each row&apos;s iris pixels
+        also glowed along the slit, where too few iris pixels left a hole.
+        Fitted ellipses were smooth, but the right iris is egg-shaped and the
+        glow drifted inside it. The final version traces each iris outline,
+        smooths it, and lights every pixel by its distance from that outline, on
+        a Screen layer whose opacity sets the strength.
+      </p>
+      <Wide caption="Iris edge glow: a thin yellow light along the outer edge of each iris, the effect that smeared every time a model generated it.">
+        <Shot
+          name="hand-glow"
+          alt="Before and after close-ups of both eyes; after, the outer edge of each green iris glows yellow."
+        />
+      </Wide>
+
+      <h3 className={h3}>The hand vent</h3>
+      <p className={para}>
+        The hand vent was built on top of the paint-over, so it carries every
+        fix. The first try was one long opening with straps across it, and it
+        read as a rigid ladder. The second pinches the opening at every anchor
+        (collar, straps, chevron, belt) and lets the tissue bulge between them,
+        which reads as something soft held in place. The chevron and the pouch
+        belt pass over the vent rather than being cut, and the round badge moves
+        to the left chest.
+      </p>
+      <div className="mt-site-4 max-w-[30rem]">
+        <Figure caption="The paint-over (left) and the hand-painted vent: pinched at each anchor, bulging between, with the badge moved aside.">
+          <Shot
+            name="hand-vent"
+            alt="Before and after close-ups of the smock front; after, a narrow orange-piped vent shows mottled red skin, and the badge sits to the left."
+          />
+        </Figure>
+      </div>
+      <Wide caption="Canon v3, the hand paint-over, the hand vent, and the generated vent (seed 9941).">
+        <Shot
+          name="vent-compare"
+          alt="Four full figures side by side, the last two with a vent down the smock: one narrow and hand-painted, one wider and generated."
+        />
+      </Wide>
+      <p className={para}>
+        The comparison was clear. The generated vent is bold and readable at a
+        glance, but it sits on the unpainted canon v3, so it has none of the
+        hand fixes, and the model decided where the straps and insignia went.
+        The hand vent is exact to the spec and carries every fix. Its weakness
+        is width: at full-figure size it is so narrow it reads as a dotted line.
+        I chose the hand vent, and then widened it.
+      </p>
+
+      <h3 className={h3}>Widening it</h3>
+      <p className={para}>
+        Because the vent is drawn by a script, widening it was a matter of
+        changing parameters: the opening about 2.4 times wider at every point,
+        slightly heavier piping and straps, and the moved badge shrunk to keep a
+        gap beside it. The width exposed two faults the narrow strip had hidden.
+        The skin texture is sampled from the throat pouch, and its sample area
+        reached into the teal snout, which left a teal patch at the top. Each
+        column of the strip also always copied the same column of the pouch,
+        which drew a yellow streak down every lobe. Moving the sample area fully
+        inside the pouch, and letting the sampled column drift down the strip,
+        fixed both.
+      </p>
+      <div className="mt-site-4 max-w-[30rem]">
+        <Figure caption="The narrow hand vent and the wide one, from the same script with different settings.">
+          <Shot
+            name="hand-vent-wide"
+            alt="Two close-ups of the smock front: a thin piped vent, then a much wider one showing bulging crimson and mustard skin between the anchors."
+          />
+        </Figure>
+      </div>
+
+      <h3 className={h3}>Two machines, one brief</h3>
+      <p className={para}>
+        The work crossed two PCs through a shared written brief and two folders:
+        inputs go in, finished PNG and PSD files come out, and the main PC pulls
+        them when a batch is ready. The station also keeps a journal of every
+        fix, with coordinates, methods and failed attempts, which travels back
+        with the files. One lesson came from the brief itself: it was updated
+        while the paint-over was in progress, and the first pass missed three of
+        those updates, including the vent. Now the brief is re-read before every
+        job and every hand-back.
+      </p>
+
+      <h3 className={h3}>Two new canon notes</h3>
+      <ul className="mt-site-3 list-disc pl-site-5">
+        <li>
+          Body parts read as organic. Metal appears only on jewelry or gear. The
+          snout band is jewelry, so it stays metallic, and the orange enamel
+          ridge marks it as made rather than grown.
+        </li>
+        <li>
+          The dark horizontal slit can read as a closed lid at small sizes, and
+          he has no lids. That is flagged for the dataset, not fixed yet.
+        </li>
+      </ul>
+
+      <h3 className={h3}>Canon v4</h3>
+      <p className={para}>
+        Canon v4 is the wide hand-painted vent on the hand paint-over of canon
+        v3, kept as a layered PSD so every fix stays separate. It is the current
+        canon, and the figure the LoRA dataset starts from.
+      </p>
+      <div className="mt-site-4 grid max-w-[44rem] gap-site-4 sm:grid-cols-2">
+        <Figure caption="Canon v3 after the hand paint-over.">
+          <Shot
+            name="canon-v3-paint"
+            alt="The character after the paint-over: organic snout, four claws on each hand, a thin tail seam and glowing iris edges."
+          />
+        </Figure>
+        <Figure caption="Canon v4, the current canon.">
+          <Shot
+            name="canon-v4-wide"
+            alt="The same character with a wide orange-piped vent down the smock showing mottled crimson-mustard skin, and the badge on the left chest."
+          />
+        </Figure>
+      </div>
+
+      <h2 className={h2}>Training</h2>
+      <div className="mt-site-4">
+        <Callout kind="limit">
+          Not started. This section will cover the dataset, the base model
+          chosen, the check renders and the verdicts, once there are any.
+        </Callout>
       </div>
     </>
   );
