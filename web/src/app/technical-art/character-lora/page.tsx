@@ -64,6 +64,8 @@ const SHOTS = {
   "train-dataset": [1200, 1726],
   "train-qa": [1600, 910],
   "train-final": [1600, 458],
+  "train-anima-vs-krea": [1600, 1125],
+  "train-krea-final": [1600, 601],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -1136,32 +1138,65 @@ export default function CharacterLoraPage() {
         </li>
       </ul>
 
-      <h3 className={h3}>Krea 2: a slow probe, and the wrong conclusion</h3>
+      <h3 className={h3}>Krea 2: the same data on a stronger base</h3>
       <p className={para}>
-        The plan was to train Krea 2 on the same images for comparison. Before
-        committing to a full run I timed a 20-step probe. It ran at about 62
-        seconds a step, against Anima&apos;s 1.5, which pointed to a 14-hour
-        run, and I stopped there, blaming the hardware.
+        Next I trained Krea 2 on the same 51 images and captions, to compare
+        base models. The first probe ran at about 62 seconds a step, pointing to
+        a 14-hour run, and I nearly blamed the hardware. Two things were
+        actually wrong. The probe had been launched twice, so two trainings were
+        fighting over one GPU. And my settings differed from an earlier
+        character project that had already trained Krea 2 on this PC in about 2
+        hours: it moved more of the model off the GPU, read the model from a
+        faster drive, and paused ComfyUI completely rather than only unloading
+        its models. With that recipe the run took 2 hours, at under 9 seconds a
+        step.
+      </p>
+      <Wide caption="The same test prompts and seeds. Top: the Anima LoRA. Then Krea 2 with no LoRA (it draws a real sugar glider), and Krea checkpoints at epochs 8 and 12 and the final one.">
+        <Shot
+          name="train-anima-vs-krea"
+          alt="A grid of 45 renders in five rows: the Anima LoRA, real sugar gliders from Krea without a LoRA, and three rows of the character from the Krea LoRA."
+        />
+      </Wide>
+      <p className={para}>
+        Without the LoRA, Krea draws a real sugar glider for the description, a
+        strong prior for those words, and the LoRA overrides it completely. Krea
+        wins on fidelity. It matches the painted style where Anima&apos;s ink
+        look was flatter, keeps the canon colours where Anima ran orange, and
+        holds small details like the vent beads and the ridge on the snout band.
+        Its close-up is strong (pouch, tongue and eye zones) where Anima&apos;s
+        was weak, and the figures stand in their scenes. All three Krea
+        checkpoints are usable; the final one is the most detailed.
+      </p>
+      <Wide caption="Krea's final checkpoint: front view, arms down, arms folded in the med bay, and holding a lantern.">
+        <Shot
+          name="train-krea-final"
+          alt="Four renders of the character in a painted style: wings spread, arms down, arms folded in a med bay, and holding a lantern in a dark corridor."
+        />
+      </Wide>
+      <p className={para}>
+        Both models make the same big miss: the four arms mostly collapse to
+        two. With the same data on two different bases giving the same gap, the
+        gap is in the data, not the model. The trade-off between bases is clear:
+        Krea for fidelity, Anima for fast iteration (25 minutes against 2
+        hours).
       </p>
       <p className={para}>
-        That was wrong. An earlier character project had already trained Krea 2
-        on this same PC, at the same resolution and length, in about 2 hours.
-        The difference was configuration: that run swapped the maximum number of
-        model blocks out of the GPU (the probe swapped fewer, leaving the card
-        almost full), read the model from a faster drive, and paused ComfyUI
-        completely rather than only unloading its models. Whether to rerun Krea
-        2 with that recipe is an open decision. Two lessons: time a short probe
-        before any long run, and check your own past runs before setting up a
-        &ldquo;new&rdquo; trainer. The answer was already in my notes.
+        Three lessons came out of this round. Time a short probe before any long
+        run. Check your own past runs before setting up a &ldquo;new&rdquo;
+        trainer, because the answer was already in my notes. And launch a long
+        job once, then check the running processes before launching it again.
       </p>
 
       <h3 className={h3}>Next</h3>
       <p className={para}>
-        An Anima v2 with a dataset aimed at the misses: more images where all
-        four hands are separate and visible, with the lower pair clearly off the
-        membrane edge; captions that say &ldquo;four arms in two pairs, upper
-        and lower&rdquo; every time; and more close-ups, including a distended
-        pouch.
+        A v2 dataset aimed at the misses. The main fix for the four-arm gap is a
+        set of 24 poses driven by a layered rig of the character, built on the
+        second PC. A rig keeps all four hands separate and the membrane attached
+        by construction, with the arms lowered and bent at the elbow so the set
+        also fights the T-pose bias. Each pose then gets a light Qwen redraw of
+        the membrane. Alongside that: captions that say &ldquo;four arms in two
+        pairs, upper and lower&rdquo; every time, and more close-ups, including
+        a distended pouch.
       </p>
     </>
   );
