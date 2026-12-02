@@ -138,20 +138,64 @@ export default function LocalGpuAndMcpPage() {
       </p>
       <div className="mt-site-4">
         <Callout kind="limit">
-          Photoshop jobs are not yet tools on the MCP server: its job tool
-          submits ComfyUI workflows only, so Photoshop jobs go through the
-          runner&apos;s own submit script for now. Posing is still done by hand,
-          because Puppet Warp and Liquify are interactive. The paint-over fixes
-          were scripted, one layer each (see the{" "}
-          <Link href="/technical-art/character-lora#hand-pass">hand pass</Link>
-          ).
+          Photoshop jobs are not yet tools on the live MCP server. The tools are
+          written and tested but not merged, so Photoshop jobs still go through
+          the runner&apos;s own submit script.
         </Callout>
       </div>
 
+      <h2 className="mt-site-7 text-step-2">Running the second PC</h2>
+      <p className={para}>
+        The second PC works as a station with its own jobs, not just a spare
+        GPU. What goes to it depends on what fits where:
+      </p>
+      <ul className="mt-site-3 list-disc pl-site-5">
+        <li>
+          <strong>Helper models</strong> (pose estimation, captioning,
+          segmentation, tagging, background removal) fit in 6 GB, and running
+          them there keeps the 12 GB card free for renders.
+        </li>
+        <li>
+          <strong>The paint-over</strong> runs there because Photoshop is
+          installed there, and the licence allows one PC at a time. The fixes
+          are scripted pixel patches and Photoshop operations, one layer each
+          over a locked base (see the{" "}
+          <Link href="/technical-art/character-lora#hand-pass">hand pass</Link>
+          ).
+        </li>
+        <li>
+          <strong>Posing by warp</strong> runs there too, next to the layered
+          files it starts from. Puppet Warp can&apos;t be scripted, so a
+          scripted rigid warp stands in for it (see the{" "}
+          <Link href="/technical-art/character-lora#pilot">LoRA pilot</Link>).
+        </li>
+        <li>
+          <strong>Image generation and edits</strong> stay on the main PC, which
+          has the larger card.
+        </li>
+      </ul>
+      <p className={para}>
+        Work is assigned through a shared written brief, revised as decisions
+        are made, and taken one batch at a time in an order I set: for example,
+        fix the tail smudge, then the brow and iris glow, re-stage, then the
+        vent; or widen the vent, wait for the pick, then pose. The station keeps
+        a journal of every step (methods, coordinates, failed attempts) and
+        stages each batch with a short hand-off note. The main PC pulls the
+        batch when it is ready, and the journal comes with it, so the process
+        record on the main PC can take in what happened on the other machine.
+      </p>
+      <p className={para}>
+        Two rules came out of running it this way. Re-read the brief before
+        every job and every hand-back: early on, the station worked from a copy
+        it had read once and missed three updates, including the smock vent. And
+        nothing is pushed from the station or deleted after a pull, so a batch
+        can always be fetched again.
+      </p>
+
       <div className="mt-site-6">
         <Callout kind="note">
-          Write-up coming: the job server&apos;s tools, how jobs are routed
-          between the two GPUs, and how outputs are copied and backed up.
+          Write-up coming: the job server&apos;s tools in detail, and how
+          outputs are copied and backed up.
         </Callout>
       </div>
 

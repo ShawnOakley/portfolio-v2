@@ -981,10 +981,10 @@ export default function CharacterLoraPage() {
         a moving-least-squares rigid warp (Schaefer, McPhail and Warren, 2006).
         Pins along each arm, the legs and the tail move; pins on the head, torso
         and smock stay put. Every point of the picture follows the best rotation
-        of the pins near it, so limbs rotate rather than shear. Because the
-        whole picture bends as one sheet, the membrane stays attached along all
-        four arms and down to the tail in every pose, which is what generated
-        poses never managed.
+        of the pins near it, so the picture rotates locally rather than
+        shearing. Because the whole picture bends as one sheet, the membrane
+        stays attached along all four arms and down to the tail in every pose,
+        which is what generated poses never managed.
       </p>
       <p className={para}>
         Getting there took several fixes. Lowering the body against fixed border
@@ -997,20 +997,23 @@ export default function CharacterLoraPage() {
         denser pins. Swinging the tail right dragged it through a foot, so it
         swings left, through the gap between the feet.
       </p>
-      <Wide caption="Canon v5 (labelled with its working name, &ldquo;wide vent&rdquo;) and six warped poses: glide, crouch, cling, sit, reach and tail swung. The membrane stays attached in all of them.">
+      <Wide caption="Canon v5 (labelled with its working name, &ldquo;wide vent&rdquo;) and six warped poses: glide, crouch, cling, sit, reach and tail swung. The membrane stays attached in all of them, but crouch, cling and reach bend the arms into curves.">
         <Shot
           name="pilot-poses"
           alt="Seven small figures: the canon and six poses with arms raised, crouched, clinging, sitting, reaching and with the tail swung."
         />
       </Wide>
       <p className={para}>
-        The limit is that these are 2D bends of a front view. Arms, tail and
-        splayed legs convince; crouch and sit only suggest depth, and sit is the
-        weakest. Poses that need real depth will warp the three-quarter and side
-        views instead. A light cleanup edit for each pose, aimed at the flaw its
-        notes list, is in progress, as is a test of a dorsal crest: the rust
-        head tufts continuing down the back as a short mane, to give the back
-        view a focal point that mirrors the strip down the front.
+        Half of them failed review. In crouch, cling and reach the arms came out
+        wavy: a smooth warp bends a whole limb into a curve, and an arm has
+        bones. I kept glide, sit and the swung tail, and the other three are
+        being redone with rigid limb segments that turn only at the joints. The
+        second limit is that these are 2D bends of a front view: crouch and sit
+        only suggest depth. Poses that need depth will be warped from the side,
+        three-quarter and back views instead. A test of a dorsal crest is also
+        under way: the rust head tufts continuing down the back as a short mane,
+        to give the back view a focal point that mirrors the strip down the
+        front.
       </p>
 
       <h2 className={h2}>Training</h2>

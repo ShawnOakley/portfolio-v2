@@ -215,3 +215,14 @@ test("the GPU page describes the Photoshop job flow", async ({ page }) => {
       .getByRole("listitem"),
   ).toHaveCount(5);
 });
+
+test("the GPU page explains how the second PC is tasked", async ({ page }) => {
+  await page.goto("/technical-art/local-gpu-and-mcp");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Running the second PC" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "LoRA pilot" })).toHaveAttribute(
+    "href",
+    "/technical-art/character-lora#pilot",
+  );
+});
