@@ -56,6 +56,11 @@ const SHOTS = {
   "canon-v3-paint": [832, 1248],
   "hand-vent-wide": [692, 614],
   "canon-v5": [832, 1248],
+  "pilot-views": [1600, 306],
+  "pilot-back": [996, 545],
+  "pilot-backlegs": [996, 545],
+  "pilot-expr-infl": [1600, 275],
+  "pilot-poses": [1440, 840],
 } as const;
 
 /** The edits that led to canon v1, each with one job. */
@@ -145,8 +150,9 @@ export default function CharacterLoraPage() {
           A running log. Last updated 1 December 2026: shape and eyes locked as
           canon v1; <a href="#colour">colour</a> through canon v2 and v3; then{" "}
           <a href="#hand-pass">a smock vent and a hand pass</a> for canon v4,
-          and a wider vent for canon v5, the current canon. Posing for the
-          dataset has started. No LoRA has been trained yet.
+          and a wider vent for canon v5, the current canon; then{" "}
+          <a href="#pilot">a pilot dataset</a> of views, expressions and warped
+          poses. No LoRA has been trained yet.
         </Callout>
       </div>
 
@@ -431,10 +437,8 @@ export default function CharacterLoraPage() {
       <p className={para}>
         So the dataset poses should start from structure, not be repaired
         afterwards: posed versions of the code-drawn body plan, or code warps of
-        good frames, the two things that worked for the arms and the tail. The
-        first pose made this way is in review: one smooth, locally rigid warp of
-        the whole image, so the membrane bends with the arms and cannot tear
-        away from them.
+        good frames, the two things that worked for the arms and the tail. The{" "}
+        <a href="#pilot">pilot</a> at the end of this page does exactly that.
       </p>
 
       <h2 className={h2}>Canon v1: shape and eyes</h2>
@@ -906,11 +910,114 @@ export default function CharacterLoraPage() {
         </Figure>
       </div>
 
+      <h2 id="pilot" className={`${h2} scroll-mt-site-6`}>
+        The LoRA pilot
+      </h2>
+      <p className={para}>
+        The plan is to train on Anima first. It is the base for the LoRAs I have
+        already trained on this GPU, with a recipe that works. Then the same
+        images go to Krea 2 for comparison: a stronger base, but never trained
+        here, and training it in 12 GB is only reported anecdotally. The dataset
+        itself doesn&apos;t depend on the model, so it is built once. Before the
+        full set of about 60 images, a pilot of about 12 tests the whole route:
+        views made by edits of canon v5, and poses made by warping it on the
+        second PC.
+      </p>
+
+      <h3 className={h3}>Views: describe what the camera sees</h3>
+      <p className={para}>
+        The three-quarter views turned only slightly, and &ldquo;side&rdquo;
+        came out as a solid three-quarter view. Both are usable, and the anatomy
+        held. The back view failed on both seeds: the smock front stayed and
+        only the head turned. The prompt was the cause. It described the smock
+        front in detail, even if only as things to keep, and the model drew
+        them. The retry described only what is visible from behind and named
+        what isn&apos;t (the face, the smock front), and all three seeds became
+        true rear views.
+      </p>
+      <Wide caption="Canon v5 and the first views: three-quarter left and right, side, and two back views where only the head turned.">
+        <Shot
+          name="pilot-views"
+          alt="Nine figures: the canon front view, four slight three-quarter turns, two side-ish views, and two back views still showing the smock front."
+        />
+      </Wide>
+      <div className="mt-site-4 grid gap-site-4 sm:grid-cols-2">
+        <Figure caption="The back view, retried with only what the camera can see: a furred back, the back of the head, the collar and thigh loops.">
+          <Shot
+            name="pilot-back"
+            alt="Three rear views of the character with a furred teal back, the membrane spread and the tail ridge down the middle."
+          />
+        </Figure>
+        <Figure caption="From behind, the membrane between the ankles and the tail should hide the legs. A legs-only edit fixed it; seed 9981 (middle) is best.">
+          <Shot
+            name="pilot-backlegs"
+            alt="Three rear views; in the right two, the membrane covers the legs and only the feet show."
+          />
+        </Figure>
+      </div>
+      <h3 className={h3}>Expressions and inflation</h3>
+      <p className={para}>
+        Expressions with no eye acting mostly worked. Speaking inflated the
+        throat sac, but in gold instead of crimson-mustard: a colour has to be
+        named in the prompt, not left to &ldquo;keep&rdquo;. One eye at the
+        viewer and one swivelled away is too subtle at full-figure size, so it
+        belongs in close-ups. &ldquo;Wary&rdquo; wrapped the membrane round him
+        like a cloak, a readable pose with the membrane still attached.
+        Inflation did not work: the chambers came out as many separate lumps,
+        not two per side divided by the middle arm. Like the four arms, the
+        chamber layout will need to be drawn, or painted by hand.
+      </p>
+      <Wide caption="Speaking (gold sac), split eyes, wary, upper chambers inflated, and full inflation, two seeds each. The inflated membranes break into lumps.">
+        <Shot
+          name="pilot-expr-infl"
+          alt="Ten figures: two with a gold throat sac, two with one eye turned, two wrapped in the membrane, and four with lumpy swollen membranes."
+        />
+      </Wide>
+
+      <h3 className={h3}>Poses: bend the picture, not the anatomy</h3>
+      <p className={para}>
+        Pose edits had lost the membrane, so the six pilot poses were made
+        without the model. Each is one continuous warp of the whole canon image,
+        a moving-least-squares rigid warp (Schaefer, McPhail and Warren, 2006).
+        Pins along each arm, the legs and the tail move; pins on the head, torso
+        and smock stay put. Every point of the picture follows the best rotation
+        of the pins near it, so limbs rotate rather than shear. Because the
+        whole picture bends as one sheet, the membrane stays attached along all
+        four arms and down to the tail in every pose, which is what generated
+        poses never managed.
+      </p>
+      <p className={para}>
+        Getting there took several fixes. Lowering the body against fixed border
+        pins smeared the paper background, so now only the figure is warped,
+        over a clean background plate. Dark blobs appeared beside the lower
+        hands. Tracing them back showed claws beyond the last arm pin, where the
+        warp extrapolated and stretched them about five times sideways, so each
+        hand and foot got its own cluster of pins. The cling pose sheared the
+        chest until the weights were made more local and the head and torso got
+        denser pins. Swinging the tail right dragged it through a foot, so it
+        swings left, through the gap between the feet.
+      </p>
+      <Wide caption="Canon v5 (labelled with its working name, &ldquo;wide vent&rdquo;) and six warped poses: glide, crouch, cling, sit, reach and tail swung. The membrane stays attached in all of them.">
+        <Shot
+          name="pilot-poses"
+          alt="Seven small figures: the canon and six poses with arms raised, crouched, clinging, sitting, reaching and with the tail swung."
+        />
+      </Wide>
+      <p className={para}>
+        The limit is that these are 2D bends of a front view. Arms, tail and
+        splayed legs convince; crouch and sit only suggest depth, and sit is the
+        weakest. Poses that need real depth will warp the three-quarter and side
+        views instead. A light cleanup edit for each pose, aimed at the flaw its
+        notes list, is in progress, as is a test of a dorsal crest: the rust
+        head tufts continuing down the back as a short mane, to give the back
+        view a focal point that mirrors the strip down the front.
+      </p>
+
       <h2 className={h2}>Training</h2>
       <div className="mt-site-4">
         <Callout kind="limit">
-          Not started. This section will cover the dataset, the base model
-          chosen, the check renders and the verdicts, once there are any.
+          Not started. The pilot dataset is being assembled. This section will
+          cover the check renders and the verdicts once there are any.
         </Callout>
       </div>
     </>
