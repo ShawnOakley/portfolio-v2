@@ -17,6 +17,12 @@ const nextConfig = {
   // it on an unknown /notes/[slug] streams a shell with status 200 instead of
   // returning a 404. Revisit if a page ever needs per-request data.
   pageExtensions: ["ts", "tsx", "mdx"],
+  // On Vercel this app deploys as a service (vercel.json "services"), and in
+  // that setup /_next/image answers 404, so every next/image rendered blank.
+  // The files in public/ are already web-sized WebP, so serve them as they are.
+  images: {
+    unoptimized: true,
+  },
   // The card reads these files with readFile. Tracing has to be told, or the
   // production function ships without the fonts.
   outputFileTracingIncludes: {
