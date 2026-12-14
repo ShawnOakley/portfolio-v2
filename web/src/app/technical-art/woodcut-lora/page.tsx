@@ -111,10 +111,10 @@ export default function WoodcutLoraPage() {
       <h1>Training a woodcut style LoRA</h1>
       <p className="lede">
         A style LoRA for 15th- and 16th-century European book woodcuts, trained
-        on Anima from 40 public-domain and CC0 prints. It works, but not the way
-        I first thought. The base model already knew most of the look, and the
-        LoRA turned out to be most useful as a reinforcement of careful period
-        wording, not as a replacement for it.
+        on Anima from 35 public-domain and CC0 prints, with 5 held out. It
+        works, but not the way I first thought. The base model already knew most
+        of the look, and the LoRA turned out to be most useful as a
+        reinforcement of careful period wording, not as a replacement for it.
       </p>
       <div className="mt-site-4">
         <Callout kind="note">
@@ -126,7 +126,7 @@ export default function WoodcutLoraPage() {
 
       <Tldr
         summary={[
-          "A style LoRA for 15th- and 16th-century European book woodcuts, trained on Anima from 40 public-domain and CC0 prints.",
+          "A style LoRA for 15th- and 16th-century European book woodcuts, trained on Anima from 35 public-domain and CC0 prints, with 5 more held out for testing.",
           "Two training runs beat the bare words “woodcut print” easily, but the LoRA alone doesn't clearly beat careful period wording.",
           "With period wording at 0.8 to 1.0, it keeps images black and white, draws chronicle towns and holds the look from seed to seed. The release is final (v002, epoch 30); the model isn't uploaded yet.",
         ]}
