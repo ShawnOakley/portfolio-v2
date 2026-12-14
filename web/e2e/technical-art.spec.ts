@@ -226,3 +226,31 @@ test("the GPU page explains how the second PC is tasked", async ({ page }) => {
     "/technical-art/character-lora#pilot",
   );
 });
+
+test("the woodcut LoRA page loads its sheets and returns to the index", async ({
+  page,
+}) => {
+  await page.goto("/technical-art");
+  await page
+    .getByRole("link", { name: "Training a woodcut style LoRA" })
+    .click();
+  await expect(page).toHaveURL(/\/technical-art\/woodcut-lora$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Training a woodcut style LoRA",
+  );
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Conclusion" }),
+  ).toBeVisible();
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(9);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page.getByRole("link", { name: "Back to Technical Art" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Technical Art",
+  );
+});
