@@ -5,6 +5,7 @@ import { BackLink } from "@/components/site/BackLink";
 import { Callout } from "@/components/ui/Callout";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Figure } from "@/components/ui/Figure";
+import { Tldr } from "@/components/ui/Tldr";
 
 export const metadata: Metadata = {
   title: "Game character from a written description",
@@ -316,6 +317,21 @@ export default function CharacterFromDescriptionPage() {
         <a href="#tail-update">how the tail was finally solved</a>, and why his
         eyes can&apos;t act.
       </p>
+
+      <Tldr
+        summary={[
+          "A proof-of-concept workflow for turning a written description into a game character, tested on an alien from my short story, with Qwen Image 2.1 in ComfyUI on my own GPU.",
+          "One big prompt and whole-figure edits couldn't hold his anatomy, so I solved each component on its own (head, body plan, garment) and combined them in one edit with the parts as reference images.",
+          "The design is locked: smock A, seed 9512. The 1 December update solved a tail that curves with the web still attached.",
+        ]}
+        lessons={[
+          "Check the text that actually reaches the model. The human jumpsuit was my bug: a helper appended the crew's flight-suit paragraph to every character.",
+          "For anatomy the model doesn't know, draw the layout in code and give it as the image to edit. Prose about four arms kept collapsing to two, and an edit cannot restructure anatomy.",
+          "At CFG 1 the negative prompt has no effect, so describe what is there instead: “no mouth here” doesn't work, “a sealed furred tube here” does.",
+          "Describe a structure as it looks from the viewer's side. Described as a thin ridge inside the membrane, the tail stopped being freed from the web.",
+          "When the model's prior fights a shape, do the geometry in code with a warp and use the model only for cleanup.",
+        ]}
+      />
 
       <h2 className={h2}>The brief: the story</h2>
       <p className={para}>

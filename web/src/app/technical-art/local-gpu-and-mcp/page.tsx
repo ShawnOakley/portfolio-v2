@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BackLink } from "@/components/site/BackLink";
 import { Callout } from "@/components/ui/Callout";
 import { Figure } from "@/components/ui/Figure";
+import { Tldr } from "@/components/ui/Tldr";
 
 export const metadata: Metadata = {
   title: "Local GPU and MCP job server",
@@ -52,6 +53,21 @@ export default function LocalGpuAndMcpPage() {
         beside it for the small, precise fixes a model can&apos;t make, with its
         own scripted job runner.
       </p>
+
+      <Tldr
+        summary={[
+          "The setup behind the image work: two PCs running ComfyUI at home, driven by scripts over its HTTP API, with an MCP server on the local network that turns it into tools.",
+          "Photoshop runs on the second PC for small, precise fixes, through a scripted job runner, and its jobs now go through the same job server as the renders.",
+          "Only partly written up: the job server's tools in detail, and how outputs are copied and backed up, are still to come.",
+        ]}
+        lessons={[
+          "Build each workflow as JSON from a short script instead of clicking it together. The same graph and seed give the same image, and any render can be traced back to its settings.",
+          "On Windows, a program started over SSH has no desktop. A scheduled task that runs as the signed-in user puts a Photoshop job in the real desktop session.",
+          "Put the small helper models on the 6 GB card, so the 12 GB card stays free for renders.",
+          "Re-read the shared brief before every job and every hand-back. Early on, the station worked from a copy it had read once and missed three updates.",
+          "Never push from the station or delete after a pull, so a batch can always be fetched again.",
+        ]}
+      />
 
       <h2 className="mt-site-7 text-step-2">What is there</h2>
       <p className={para}>

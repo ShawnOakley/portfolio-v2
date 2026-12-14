@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BackLink } from "@/components/site/BackLink";
 import { Callout } from "@/components/ui/Callout";
 import { Figure } from "@/components/ui/Figure";
+import { Tldr } from "@/components/ui/Tldr";
 
 export const metadata: Metadata = {
   title: "Training a LoRA for a generated character",
@@ -161,6 +162,22 @@ export default function CharacterLoraPage() {
           <a href="#training">the first LoRA</a>, trained and tested.
         </Callout>
       </div>
+
+      <Tldr
+        summary={[
+          "Part two of the character workflow: keeping the alien on-model in every pose and expression a game needs, which takes a LoRA and a canon that is fully decided first.",
+          "I settled his eyes with photo references, then colour, a smock vent cut around his inflation and a hand pass, up to canon v5, and built a dataset of 51 training images.",
+          "The first LoRA, on Anima, is recognisably him and works on prompts it never saw. Krea 2 on the same data is more faithful. Both mostly collapse his four arms to two, so a v2 dataset is next.",
+          "A running log, last updated 1 December 2026.",
+        ]}
+        lessons={[
+          "When text can't describe living tissue, use photographs as reference images. Text-described pupils came out as symbols; photo-referenced ones read as tissue.",
+          "Make dataset poses from structure, not pose edits. Edits lost the membrane and repair edits brought almost nothing back; a warp of the whole picture kept it attached.",
+          "Keep judging apart from generating. A review against written rules rejected about half the candidates, including faults I had accepted.",
+          "Anatomy the base model has no prior for has to be unmissable in many images. The same gap on two different bases means the gap is in the data.",
+          "Time a short probe before any long run, and check my own past runs first: the faster Krea 2 recipe was already in my notes.",
+        ]}
+      />
 
       <h2 className={h2}>Why a LoRA, and why not on Qwen</h2>
       <p className={para}>

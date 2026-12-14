@@ -254,3 +254,28 @@ test("the woodcut LoRA page loads its sheets and returns to the index", async ({
     "Technical Art",
   );
 });
+
+test("each journal page opens with a TL;DR and its lessons", async ({
+  page,
+}) => {
+  const pages = [
+    "/technical-art/ai-art-pipeline",
+    "/technical-art/character-from-description",
+    "/technical-art/character-lora",
+    "/technical-art/local-gpu-and-mcp",
+    "/technical-art/woodcut-lora",
+  ];
+  for (const path of pages) {
+    await page.goto(path);
+    const tldr = page.getByRole("complementary", { name: "TL;DR" });
+    await expect(tldr).toBeVisible();
+    await expect(
+      tldr.getByRole("heading", { level: 3, name: "What I learned" }),
+    ).toBeVisible();
+    await expect(tldr.getByRole("listitem").first()).toBeVisible();
+    // It is the first section after the h1.
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 2 }).first(),
+    ).toHaveText("TL;DR");
+  }
+});

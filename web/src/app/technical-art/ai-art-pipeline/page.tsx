@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/site/BackLink";
 import { Callout } from "@/components/ui/Callout";
 import { Figure } from "@/components/ui/Figure";
+import { Tldr } from "@/components/ui/Tldr";
 
 export const metadata: Metadata = {
   title: "AI art pipeline",
@@ -54,6 +55,21 @@ export default function AiArtPipelinePage() {
         trained, renders run in ComfyUI on two PCs, and a small job server
         records what was rendered, where, and whether it passed.
       </p>
+
+      <Tldr
+        summary={[
+          "How I make character art for a project I am making: a LoRA per character, renders in ComfyUI on two PCs, and a job server that records what was rendered and whether it passed.",
+          "Every model is checked with fixed render settings. Detail passes fix faces and teeth, and checks after rendering catch soft patches and cutout halos.",
+          "No example images are shown yet.",
+        ]}
+        lessons={[
+          "Render checks with the same sampler, scheduler, steps, CFG and LoRA strength, so two versions differ only in their weights.",
+          "Train a set with action poses alongside the balanced one and render both on the same prompts: on one character only the set with action poses could hold a lunge.",
+          "Inpaint a face crop, not the whole picture, with separate masks for brows and eyes, cheeks, and lips. A soft mask edge across the lips or profile makes the face look doubled.",
+          "Check halos on the head on its own. A whole-figure halo test missed halos in hair against light outfits.",
+          "Save the lesson from a verdict as a searchable note, so the next run starts from what the last one learned.",
+        ]}
+      />
 
       <dl className="mt-site-6 flex flex-wrap gap-x-site-6 gap-y-site-4">
         {COUNTS.map((count) => (

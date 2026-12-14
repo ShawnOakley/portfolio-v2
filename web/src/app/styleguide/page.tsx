@@ -9,6 +9,7 @@ import { Metric } from "@/components/ui/Metric";
 import { Notice } from "@/components/ui/Notice";
 import { SourceLink } from "@/components/ui/SourceLink";
 import { StatusChip } from "@/components/ui/StatusChip";
+import { Tldr } from "@/components/ui/Tldr";
 import { STATUS_KEYS } from "@/lib/status";
 
 export const metadata: Metadata = {
@@ -173,6 +174,18 @@ export default function StyleGuide() {
               <mark>Id.</mark> at 460.
             </>,
           ]}
+        />
+      </section>
+
+      <section className={section}>
+        <h2 className={heading}>TL;DR box</h2>
+        <p className="mb-site-4">
+          Goes right after the h1 and lede of a journal-style page. Its own
+          headings are an h2 and an h3.
+        </p>
+        <Tldr
+          summary={["What the entry is about.", "Where it stands."]}
+          lessons={["A lesson someone doing the same work could apply."]}
         />
       </section>
 

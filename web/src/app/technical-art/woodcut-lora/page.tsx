@@ -3,6 +3,7 @@ import Image from "next/image";
 import { BackLink } from "@/components/site/BackLink";
 import { Callout } from "@/components/ui/Callout";
 import { Figure } from "@/components/ui/Figure";
+import { Tldr } from "@/components/ui/Tldr";
 
 export const metadata: Metadata = {
   title: "Training a woodcut style LoRA",
@@ -122,6 +123,20 @@ export default function WoodcutLoraPage() {
           uploaded yet.
         </Callout>
       </div>
+
+      <Tldr
+        summary={[
+          "A style LoRA for 15th- and 16th-century European book woodcuts, trained on Anima from 40 public-domain and CC0 prints.",
+          "Two training runs beat the bare words “woodcut print” easily, but the LoRA alone doesn't clearly beat careful period wording.",
+          "With period wording at 0.8 to 1.0, it keeps images black and white, draws chronicle towns and holds the look from seed to seed. The release is final (v002, epoch 30); the model isn't uploaded yet.",
+        ]}
+        lessons={[
+          "Run a concept-strength probe before choosing the subject: render the best prompt-only wording with no LoRA. If words get most of the way there, pick a different subject or call the LoRA a shortcut to consistency.",
+          "Judge against the strong control, that best wording on the same seeds, not the bare class word. Against the bare word every LoRA looked like a clear win.",
+          "Compare same-seed pairs image by image. A whole sheet of black-and-white line art looked convincing and hid how little the LoRA changed.",
+          "More training can't create a gap the base model has already closed. Twice the steps and 2.5 times the learning rate didn't change how modern subjects look.",
+        ]}
+      />
 
       <h2 className={h2}>The goal, and a baseline first</h2>
       <p className={para}>
