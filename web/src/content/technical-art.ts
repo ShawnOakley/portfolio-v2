@@ -28,16 +28,16 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "Part two of the same workflow, as a running log: settling the test character's eyes with photo references, why pose edits break his anatomy, and the dataset a LoRA needs. In progress.",
   },
   {
-    title: "Training a woodcut style LoRA",
-    href: "/technical-art/woodcut-lora",
-    summary:
-      "A LoRA for 15th- and 16th-century book woodcuts, trained on public-domain prints. Same-seed checks showed the base model already knew most of the look, so it works best alongside period wording.",
-  },
-  {
     title: "Concept Probes: Explanation and example",
     href: "/technical-art/concept-probes",
     summary:
       "Before training a LoRA, measure what the base model already does from words alone. The method, then twelve candidate LoRAs probed on Anima and ranked by how much a LoRA could still add.",
+  },
+  {
+    title: "Training a woodcut style LoRA",
+    href: "/technical-art/woodcut-lora",
+    summary:
+      "A LoRA for 15th- and 16th-century book woodcuts, trained on public-domain prints. Same-seed checks showed the base model already knew most of the look, so it works best alongside period wording.",
   },
   {
     title: "Training a chiaroscuro woodcut LoRA",
