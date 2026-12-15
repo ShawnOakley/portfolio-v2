@@ -119,7 +119,8 @@ export default function ChiaroscuroLoraPage() {
       <div className="mt-site-4">
         <Callout kind="note">
           A build log from 14 and 15 December 2026, written from my project
-          notes. The model is published on CivitAI; the link is at the end.
+          notes. The model is published on{" "}
+          <a href={CIVITAI_URL}>CivitAI</a>.
         </Callout>
       </div>
 
@@ -363,6 +364,13 @@ export default function ChiaroscuroLoraPage() {
       </p>
 
       <h2 className={h2}>The release</h2>
+      <p className={`${para} text-step-1`}>
+        The model is published on CivitAI:{" "}
+        <a href={CIVITAI_URL}>
+          Proofsheet &middot; Chiaroscuro Woodcut Style | Anima
+        </a>
+        .
+      </p>
       <p className={para}>
         The release is &ldquo;Proofsheet &middot; Chiaroscuro Woodcut Style |
         Anima&rdquo;, v1.0, epoch 30 (step 1,920). The model page explains the
@@ -425,13 +433,6 @@ export default function ChiaroscuroLoraPage() {
         </div>
       </Wide>
 
-      <p className={para}>
-        The model is on CivitAI:{" "}
-        <a href={CIVITAI_URL}>
-          Proofsheet &middot; Chiaroscuro Woodcut Style | Anima
-        </a>
-        .
-      </p>
     </>
   );
 }
