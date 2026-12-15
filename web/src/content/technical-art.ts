@@ -34,6 +34,12 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "A LoRA for 15th- and 16th-century book woodcuts, trained on public-domain prints. Same-seed checks showed the base model already knew most of the look, so it works best alongside period wording.",
   },
   {
+    title: "Concept Probes: Explanation and example",
+    href: "/technical-art/concept-probes",
+    summary:
+      "Before training a LoRA, measure what the base model already does from words alone. The method, then twelve candidate LoRAs probed on Anima and ranked by how much a LoRA could still add.",
+  },
+  {
     title: "Gaussian splats",
     href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",
