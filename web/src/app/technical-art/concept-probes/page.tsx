@@ -225,6 +225,41 @@ export default function ConceptProbesPage() {
         are alternatives. Unit 2 is an expression pack, Unit 4 a camera
         viewpoint from my own Unreal renders, and Unit 5 a slider.
       </p>
+      <p className={para}>
+        Each sheet has four groups of columns, three seeds each. Only the
+        wording changes; the subject, seeds and settings stay fixed, and no LoRA
+        is loaded. The prompts below are the knight row of the copperplate
+        sheet.
+      </p>
+      <Table
+        head={["Column", "What it is", "Example"]}
+        rows={[
+          [
+            "bare",
+            "The class word and the subject; a quality-only negative",
+            "copperplate engraving, a knight in armour on horseback in a forest",
+          ],
+          [
+            "w1",
+            "A long description of the period and medium, plus negatives against the usual drift (colour, anime, 3D, the wrong medium)",
+            "…, early 16th century German copperplate engraving, burin engraving, fine swelling lines, dense cross-hatching, …",
+          ],
+          [
+            "w2",
+            "A second long description, centred on the technique",
+            "Northern Renaissance old master print, …, engraved with a burin on copper, fine parallel hatching and cross-hatching, …",
+          ],
+          [
+            "w3",
+            "Short tags, the way Anima's training captions are written",
+            "…, engraving, etching, monochrome, greyscale, hatching (texture), traditional media, old master print, 1510s",
+          ],
+        ]}
+      />
+      <p className={para}>
+        No single wording wins everywhere, which is why there are three. The
+        expression and lighting sheets vary the layout; their captions say how.
+      </p>
 
       <h3 className={h3}>Where a LoRA has something real to add</h3>
 
