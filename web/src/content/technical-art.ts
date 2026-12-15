@@ -40,6 +40,12 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "Before training a LoRA, measure what the base model already does from words alone. The method, then twelve candidate LoRAs probed on Anima and ranked by how much a LoRA could still add.",
   },
   {
+    title: "Training a chiaroscuro woodcut LoRA",
+    href: "/technical-art/chiaroscuro-lora",
+    summary:
+      "The first LoRA chosen by a concept probe: Renaissance chiaroscuro woodcuts on Anima, from 64 public-domain prints. It closed the gap the probe found, building form from tone blocks where words alone drew hatching. Published on CivitAI.",
+  },
+  {
     title: "Gaussian splats",
     href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",

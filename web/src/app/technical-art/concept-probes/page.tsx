@@ -637,6 +637,14 @@ export default function ConceptProbesPage() {
         the control column in every QA grid.
       </p>
       <p className={para}>
+        I picked chiaroscuro woodcut. How that went, with this probe&apos;s
+        best wording as the control, is in{" "}
+        <a href="/technical-art/chiaroscuro-lora">
+          Training a chiaroscuro woodcut LoRA
+        </a>
+        .
+      </p>
+      <p className={para}>
         The limits of this probe are worth stating. Counts are my own eye counts
         from sheets and crops. Three seeds catch a style that fails often, not
         one that fails rarely. The references are small thumbnails. And it
