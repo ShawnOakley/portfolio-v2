@@ -46,6 +46,12 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
       "The first LoRA chosen by a concept probe: Renaissance chiaroscuro woodcuts on Anima, from 64 public-domain prints. It closed the gap the probe found, building form from tone blocks where words alone drew hatching. Published on CivitAI.",
   },
   {
+    title: "Animating a photo into a chiaroscuro woodcut with Wan 2.2",
+    href: "/technical-art/chiaroscuro-wan",
+    summary:
+      "A photo turned into a chiaroscuro print with Anima, then animated with Wan 2.2 first-last-frame and image-to-video. Then a Wan LoRA of the same style, and where it does and doesn't change the result.",
+  },
+  {
     title: "Gaussian splats",
     href: "/technical-art/splats",
     summary: "A Gaussian splat viewer. The lion is a CC BY scan by Renaud.",

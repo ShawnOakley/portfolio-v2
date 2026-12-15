@@ -406,6 +406,14 @@ export default function ChiaroscuroLoraPage() {
         against the five held-out prints, and a test of whether the mottle
         comes from particular scans.
       </p>
+      <p className={para}>
+        The same dataset also trained a Wan 2.2 video LoRA, and a photo can be
+        turned into a moving print with start and end frames. That is in{" "}
+        <a href="/technical-art/chiaroscuro-wan">
+          Animating a photo into a chiaroscuro woodcut with Wan 2.2
+        </a>
+        .
+      </p>
 
       <Wide caption="The showcase subjects at epoch 30, two seeds each, with the tone colour named in each prompt.">
         <div className="mx-auto max-w-[24rem]">
