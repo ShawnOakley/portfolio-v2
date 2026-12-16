@@ -49,7 +49,7 @@ export const technicalArtExhibits: TechnicalArtPiece[] = [
     title: "Animating a photo into a chiaroscuro woodcut with Wan 2.2",
     href: "/technical-art/chiaroscuro-wan",
     summary:
-      "A photo turned into a chiaroscuro print with Anima, then animated with Wan 2.2 first-last-frame and image-to-video. Then a Wan LoRA of the same style, and where it does and doesn't change the result.",
+      "A photo turned into a chiaroscuro print with Anima, then animated with Wan 2.2 first-last-frame and image-to-video. Then a pair of Wan LoRAs of the same style, for the high-noise and low-noise models, and why it takes both.",
   },
   {
     title: "Gaussian splats",

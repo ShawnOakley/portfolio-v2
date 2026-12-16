@@ -8,7 +8,7 @@ import { Tldr } from "@/components/ui/Tldr";
 export const metadata: Metadata = {
   title: "Animating a photo into a chiaroscuro woodcut with Wan 2.2",
   description:
-    "A photo turned into a chiaroscuro print with Anima, then animated with Wan 2.2 first-last-frame and image-to-video. Then a Wan LoRA of the same style, and where it does and doesn't change the result.",
+    "A photo turned into a chiaroscuro print with Anima, then animated with Wan 2.2 first-last-frame and image-to-video. Then a pair of Wan LoRAs of the same style, for the high-noise and low-noise models, and why it takes both.",
 };
 
 const h2 = "mt-site-7 text-step-2";
@@ -26,6 +26,7 @@ const SHOTS = {
   t2i: [1744, 1632],
   "t2v-low": [2000, 497],
   "t2v-two": [2000, 497],
+  "t2v-high": [2000, 1310],
 } as const;
 
 type ShotName = keyof typeof SHOTS;
@@ -37,6 +38,7 @@ const CLIPS = {
   "i2v-compare": [1280, 418],
   "t2v-low": [1280, 418],
   "t2v-two": [1280, 418],
+  "t2v-high": [1920, 418],
 } as const;
 
 type ClipName = keyof typeof CLIPS;
@@ -158,11 +160,12 @@ export default function ChiaroscuroWanPage() {
           "Photo to print to motion works with two Wan 2.2 passes: first-last-frame from the photo to an Anima still, then image-to-video from the still. Each 81-frame clip took about five minutes.",
           "A Wan LoRA trained on the text-to-video low-noise model learned the style. With no start image it turns a photographic seascape into a carved print.",
           "When animating a print that already exists, the LoRA changed almost nothing: the start frame sets the style. In a fast two-model text-to-video render it barely shows, because the high-noise model sets the look first.",
+          "A second LoRA, trained for the high-noise model, fixed that. With both loaded, the fast render becomes a full woodcut print in 170 to 190 seconds per clip. Either LoRA alone doesn't.",
         ]}
         lessons={[
           "Test the pipeline before training anything. The film I wanted needed no video LoRA at all.",
           "Train a Wan style LoRA on the text-to-video model, not image-to-video. Image-to-video training on stills shows the model the answer as its first frame.",
-          "A LoRA on the low-noise expert only reaches the late steps. If the high-noise expert has already settled the look, the LoRA can only touch detail.",
+          "Wan 2.2 splits each render between two models: high-noise for layout and colour, low-noise for line and texture. A style LoRA needs a version for each.",
           "Measure the effect, not just the look. Mean frame differences of 4 to 5 levels out of 255 told me the image-to-video LoRA was doing very little before I'd convinced myself otherwise.",
         ]}
       />
@@ -447,25 +450,155 @@ export default function ChiaroscuroWanPage() {
         haven&apos;t tested that.
       </p>
 
+      <h2 className={h2}>How Wan 2.2&apos;s two models share a render</h2>
+      <p className={para}>
+        A diffusion model starts from random noise and removes it over a fixed
+        number of steps. The early steps, when the frame is mostly noise,
+        decide the big things: where the ship and the shore sit, the main
+        masses of colour and light, and how things will move. The late steps,
+        when the picture is nearly clean, decide detail: edges, texture, the
+        grain of the water.
+      </p>
+      <p className={para}>
+        Wan 2.2&apos;s 14B models give each half of that job to a separate
+        model. The{" "}
+        <a href="https://github.com/Wan-Video/Wan2.2">Wan 2.2 README</a>{" "}
+        describes a high-noise expert for the early stages, &ldquo;focusing on
+        overall layout&rdquo;, and a low-noise expert for the later stages,
+        &ldquo;refining video details&rdquo;. Each has about 14B parameters,
+        but only one runs at each step. The handover is set by the
+        signal-to-noise ratio. In training terms, musubi-tuner puts the
+        text-to-video boundary at timestep 875 out of 1000: the high-noise
+        model is trained on timesteps 875 to 1000, and the low-noise model on 0
+        to 875.
+      </p>
+      <p className={para}>
+        In ComfyUI the split is visible in the graph. Two samplers run one after
+        the other. The first runs the early steps on the high-noise model and
+        passes on a half-finished latent, noise included. The second picks that
+        up and finishes on the low-noise model. Each model has its own LoRA
+        loaders, so a LoRA only acts during the steps its model runs.
+      </p>
+      <Table
+        head={["Steps", "Model", "LoRAs loaded", "Decides"]}
+        rows={[
+          [
+            "1 and 2",
+            "Text-to-video high-noise 14B",
+            "4-step distillation (high); chiaroscuro high-noise LoRA",
+            "Layout, colour masses, motion",
+          ],
+          [
+            "3 and 4",
+            "Text-to-video low-noise 14B",
+            "4-step distillation (low); chiaroscuro low-noise LoRA",
+            "Line, texture, fine detail",
+          ],
+        ]}
+      />
+      <p className={para}>
+        That explains Test 3. A print style is partly texture (carved lines),
+        which the low-noise model controls, and partly palette and tonal
+        layout (sepia, flat areas, a dark border), which the high-noise model
+        has already fixed by step 2. A LoRA on only one of the two can change
+        only its half. A full style needs a LoRA on each.
+      </p>
+
+      <h2 className={h2}>Test 4: a LoRA for the high-noise model</h2>
+      <p className={para}>
+        I trained the high-noise LoRA on the same 64 prints, captions and
+        cached latents, with the same settings as the low-noise one. Only the
+        base model and timestep range changed.
+      </p>
+      <Table
+        head={["Setting", "Low-noise LoRA", "High-noise LoRA"]}
+        rows={[
+          [
+            "Base",
+            "Text-to-video low-noise 14B",
+            "Text-to-video high-noise 14B",
+          ],
+          ["Timesteps", "0 to 875", "875 to 1000"],
+          [
+            "Network and length",
+            "Rank 32, alpha 32, 2e-4, 1,280 steps",
+            "Same",
+          ],
+          [
+            "Time",
+            "2 h 12 min, about 6.2 s a step",
+            "2 h 21 min, about 6.6 s a step",
+          ],
+        ]}
+      />
+      <p className={para}>
+        Then I re-ran the 4-step two-model render from Test 3, same prompt and
+        seed, in five set-ups: no LoRA, each LoRA on its own, and both together,
+        once with the high-noise LoRA from epoch 10 and once from epoch 20. Each
+        81-frame clip took 170 to 190 seconds.
+      </p>
+      <Wide caption="Two-model text-to-video, 4 steps, 81 frames, frames 1, 20, 40, 60 and 81. Rows: no LoRA; low-noise LoRA only; high-noise LoRA only; high-noise epoch 10 with low-noise epoch 20; both at epoch 20. Same prompt and seed.">
+        <Shot
+          name="t2v-high"
+          alt="Five rows of five frames of a sailing ship near a rocky shore. The first two rows are colour photographs with blue sky and green sea. The third is warmer and more painted, still photographic. The last two are sepia and olive woodcut prints with carved clouds, cut-line waves and a printed border."
+        />
+      </Wide>
+      <Wide caption="No LoRA (left), high-noise epoch 10 with low-noise epoch 20 (middle), both at epoch 20 (right).">
+        <Clip
+          name="t2v-high"
+          label="Three clips side by side: a colour photo of a ship on a rough sea, and two moving sepia woodcut prints of a ship on curling waves."
+        />
+      </Wide>
+      <Table
+        head={["Set-up", "What it looks like", "Difference from no LoRA", "Motion per frame"]}
+        rows={[
+          ["No LoRA", "Colour photograph", "0", "4.4"],
+          ["Low-noise LoRA only", "The same photograph, small changes in the sails", "13.5", "3.6"],
+          ["High-noise LoRA only", "Warmer, painted colour; still photographic", "52.6", "4.7"],
+          ["High epoch 10 + low epoch 20", "A full woodcut print", "48.6", "4.1"],
+          ["High epoch 20 + low epoch 20", "A full woodcut, finer lines, a smaller ship", "49.2", "3.5"],
+        ]}
+      />
+      <p className={para}>
+        Neither LoRA does it alone. The high-noise LoRA moves the palette and
+        layout far from the photograph (the largest difference of the five),
+        but the low-noise base model then fills in photographic detail. The
+        low-noise LoRA alone has only a photo to work on. Together, the
+        high-noise LoRA hands over a print-coloured, print-shaped frame, and
+        the low-noise LoRA cuts it into lines: carved clouds, waves drawn as
+        parallel strokes, sepia and olive, even the dark printed border the
+        training prints have.
+      </p>
+      <p className={para}>
+        Both epochs of the high-noise LoRA work. Epoch 10 keeps a bigger,
+        more solid ship and close to the base model&apos;s motion. Epoch 20
+        etches finer lines, but the ship is smaller and the clip moves about a
+        fifth less than with no LoRA. I prefer epoch 10 for this shot, from
+        one prompt and one seed.
+      </p>
+
       <h2 className={h2}>What&apos;s next</h2>
       <p className={para}>
-        There are two ways to get the style into a full two-model render. One
-        is a slow render without the distillation LoRAs, about 20 steps at CFG
-        3.5 with the switch at step 10, so the LoRA gets 10 steps instead of 2.
-        The other is a matching LoRA for the high-noise model, which is how
-        Wan 2.2 style LoRAs are usually released. I&apos;m training the
-        high-noise LoRA next, on the same prints and timesteps 875 to 1000.
-        Its results aren&apos;t in yet.
+        The pair works, so a Wan 2.2 release would ship as two files, a
+        high-noise and a low-noise LoRA, which is how Wan 2.2 style LoRAs are
+        usually published. Before that it needs more subjects and seeds.
       </p>
       <p className={para}>Not tested so far:</p>
       <ul className={list}>
         <li>an end frame made with the released Anima LoRA instead of the
           probe wording;</li>
         <li>any photo other than this one ship;</li>
-        <li>more than one seed per test;</li>
         <li>
-          the slow two-model render, and whether the distillation LoRAs weaken
-          this LoRA when stacked;
+          more than one prompt and seed in the two-model test, and LoRA
+          strengths other than 1.0;
+        </li>
+        <li>
+          the slow two-model render without the distillation LoRAs, and whether
+          those LoRAs weaken the style when stacked;
+        </li>
+        <li>
+          the high-noise LoRA on the image-to-video model, which has its own
+          high-noise expert;
         </li>
         <li>
           a transition that looks carved rather than dissolved. Neither the
@@ -473,8 +606,13 @@ export default function ChiaroscuroWanPage() {
         </li>
       </ul>
       <p className={para}>
-        Motion quality was judged by eye only. The frame differences above are
-        mean absolute differences per pixel, averaged over the colour channels.
+        The frame differences above are mean absolute differences per pixel,
+        averaged over the colour channels, on a 0 to 255 scale. &ldquo;Motion
+        per frame&rdquo; is the same measure between consecutive frames of one
+        clip. It&apos;s a rough proxy: a print with flat areas changes less per
+        pixel than a photo for the same movement, so the motion numbers only
+        compare fairly within the two print rows. Motion quality was otherwise
+        judged by eye.
       </p>
     </>
   );
