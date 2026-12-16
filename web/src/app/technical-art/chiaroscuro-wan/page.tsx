@@ -27,6 +27,7 @@ const SHOTS = {
   "t2v-low": [2000, 497],
   "t2v-two": [2000, 497],
   "t2v-high": [2000, 1310],
+  "t2v-screen": [1998, 872],
 } as const;
 
 type ShotName = keyof typeof SHOTS;
@@ -39,6 +40,7 @@ const CLIPS = {
   "t2v-low": [1280, 418],
   "t2v-two": [1280, 418],
   "t2v-high": [1920, 418],
+  "t2v-screen": [1280, 836],
 } as const;
 
 type ClipName = keyof typeof CLIPS;
@@ -161,6 +163,7 @@ export default function ChiaroscuroWanPage() {
           "A Wan LoRA trained on the text-to-video low-noise model learned the style. With no start image it turns a photographic seascape into a carved print.",
           "When animating a print that already exists, the LoRA changed almost nothing: the start frame sets the style. In a fast two-model text-to-video render it barely shows, because the high-noise model sets the look first.",
           "A second LoRA, trained for the high-noise model, fixed that. With both loaded, the fast render becomes a full woodcut print in 170 to 190 seconds per clip. Either LoRA alone doesn't.",
+          "On four new prompts the pair turned a train, a windmill and a lute player into prints. A running fox stayed photographic: the training set has no animals.",
         ]}
         lessons={[
           "Test the pipeline before training anything. The film I wanted needed no video LoRA at all.",
@@ -577,11 +580,68 @@ export default function ChiaroscuroWanPage() {
         one prompt and one seed.
       </p>
 
+      <h2 className={h2}>Test 5: four new prompts</h2>
+      <p className={para}>
+        One ship from one seed is thin evidence, so I ran the pair (high-noise
+        epoch 10, low-noise epoch 20) on four prompts with more movement in
+        them: a steam train crossing a viaduct, a windmill above a river with
+        a boat, a lute player with a dog under an arch, and a fox running
+        through a forest. Each was also rendered with no LoRA. Same render
+        settings and seed as Test 4.
+      </p>
+      <Wide caption="Frames 1, 40 and 81 of each clip. Left three columns: no LoRA. Right three: both LoRAs. Rows: train, windmill, lute player, fox.">
+        <Shot
+          name="t2v-screen"
+          alt="Four rows of six frames. On the left, colour photographs of a steam train on a viaduct, a windmill above a river, a young man playing a lute beside a dog, and a fox running through autumn trees. On the right, the train, windmill and lute player are sepia and olive line prints; the lute player now has two dogs. The fox on the right is still a photograph, only greener and browner."
+        />
+      </Wide>
+      <Wide caption="Both LoRAs, all four prompts. Top: train, windmill. Bottom: lute player, fox.">
+        <Clip
+          name="t2v-screen"
+          label="Four clips in a grid: a sepia print of a train crossing a viaduct with moving smoke, an olive print of a windmill whose sails turn, a tan print of a lute player with two dogs, and a photographic fox running through a forest."
+        />
+      </Wide>
+      <Table
+        head={["Prompt", "With both LoRAs", "Difference from no LoRA", "Motion per frame, no LoRA / LoRA"]}
+        rows={[
+          ["Train on a viaduct", "A sepia print; smoke and train move", "70.8", "13.6 / 10.5"],
+          ["Windmill and river", "An olive woodcut; the sails turn", "54.2", "1.0 / 2.0"],
+          ["Lute player and dog", "A tan print, but with two dogs; almost still", "60.1", "1.1 / 1.5"],
+          ["Running fox", "Still a photograph, in olive and brown", "48.6", "34.2 / 26.2"],
+        ]}
+      />
+      <p className={para}>
+        Three of the four became prints. The train is the best of them: carved
+        arches, hatched hills and trees, smoke drawn in outline. The windmill
+        print is clean, and its sails turn. The lute player is a print, but
+        the LoRA turned one dog into two, and neither version moves much
+        beyond small gestures.
+      </p>
+      <p className={para}>
+        The fox didn&apos;t change style. The pair pulled its colours toward
+        the prints&apos; olive and brown, but the trees, leaves and fur stay
+        photographic. The likely reason is in the captions: of the 64
+        training prints, 32 are figures, 24 are groups, 6 are landscapes and 2
+        are other subjects. None is an animal. The prompt starts
+        &ldquo;qvtz, animal&rdquo;, a category the LoRA never saw. It is also
+        the fastest-moving clip of the four by far, which may make it harder
+        for the style to hold. I haven&apos;t tested which of the two matters
+        more.
+      </p>
+      <p className={para}>
+        As in Test 4, the LoRA clips move a little less than the no-LoRA
+        clips when there is real motion (train, fox), and the numbers for
+        the near-still windmill and lute are too small to compare. I also
+        checked 40 frames from the four LoRA clips against the 64 training
+        prints for near-copies: none came close.
+      </p>
+
       <h2 className={h2}>What&apos;s next</h2>
       <p className={para}>
         The pair works, so a Wan 2.2 release would ship as two files, a
         high-noise and a low-noise LoRA, which is how Wan 2.2 style LoRAs are
-        usually published. Before that it needs more subjects and seeds.
+        usually published. Test 5 says what to promise: landscapes, buildings,
+        machines and people work; animals don&apos;t yet.
       </p>
       <p className={para}>Not tested so far:</p>
       <ul className={list}>
@@ -589,8 +649,11 @@ export default function ChiaroscuroWanPage() {
           probe wording;</li>
         <li>any photo other than this one ship;</li>
         <li>
-          more than one prompt and seed in the two-model test, and LoRA
+          more than one seed per prompt in the two-model test, and LoRA
           strengths other than 1.0;
+        </li>
+        <li>
+          whether adding animal prints to the training set fixes the fox;
         </li>
         <li>
           the slow two-model render without the distillation LoRAs, and whether
